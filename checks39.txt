@@ -1,0 +1,6 @@
+Exact cases, lengths, two-particle checks 21 99 54
+Anchored interval pairs per schedule 2511
+Path groups, path count, large, small, opposite-order replays 37 1538048 161792 1376256 2368
+Comparisons, zero standard error, positive standard error 270 24 246
+Largest standardized discrepancy 2.675848 (5, 2, 1, 2, 1) d2
+Diagnostics share trials and are not independent tests.

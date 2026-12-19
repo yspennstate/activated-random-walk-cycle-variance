@@ -1,0 +1,2080 @@
+\documentclass[11pt]{article}
+\ifdefined\XeTeXversion
+\else
+ \usepackage[T1]{fontenc}
+ \usepackage[utf8]{inputenc}
+ \usepackage{lmodern}
+ \ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[margin=1in]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[section]{placeins}
+\tikzset{every picture/.style={font=\small,line cap=round,line join=round},
+ peg/.style={circle,fill=white,draw=black,inner sep=1.65pt},
+ fullnode/.style={circle,fill=black,draw=black,inner sep=1.95pt},
+ requestarr/.style={-{Stealth[length=2mm]},line width=.75pt,draw=black},
+ activepath/.style={draw=black,line width=1.35pt},
+ gridedge/.style={draw=black,line width=.5pt},
+ miss/.style={draw=black,densely dashed,line width=.8pt}}
+\usepackage[hidelinks,pdftitle={Subcritical number variance for activated random walk on a cycle},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\PP}{\mathbb P}
+\title{Subcritical number variance for activated random walk on a cycle}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research in partnership with Axia through the BRAG Research Partnership.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Start symmetric activated random walk at independent uniform sites of a cycle,
+with a fixed number of particles and a subcritical density. How much does
+stabilization change the variance of the count in a long interval?
+We find a bounded correction to the binomial variance. It converges to a
+constant as both the interval and its complement grow. The constant depends
+analytically on the density and begins with
+\(- (1+\lambda)\rho^2/\lambda\) at sleep rate \(\lambda>0\).
+For sufficiently large cycles at sufficiently small densities, stabilization
+strictly decreases the variance of every nonconstant linear statistic
+when there are at least two particles. The proof gives an exponential bound on the distance to an edge
+across which no particle jumps. It also gives a finite-size expansion to
+any fixed order, and a Brownian bridge limit for the final count process.
+\end{abstract}
+
+\noindent\emph{Keywords.} Activated random walk, number variance, stabilization,
+conservation, correlation, finite-size corrections.
+
+\section{Introduction}\label{sec:main}
+\subsection*{The interval count}
+
+\phantomsection\label{n:model}
+Fix a sleep rate \(\lambda>0\). On the integer line \(\Z\) or the cycle
+\(C_L=\Z/L\Z\) of length \(L\ge3\), an active particle jumps at rate one
+to a uniformly chosen neighbor. A lone active particle falls asleep at
+rate \(\lambda\). It stays in place until another particle arrives and
+wakes it. All clocks and jump directions are independent.
+After stabilization each site is empty or holds one sleeper.
+
+\phantomsection\label{n:density}
+Write \(\rho_c=\rho_c(\lambda)\) for the critical density on \(\Z\),
+defined using independent Poisson counts of active particles. It is the
+infimum of the means for which there is positive probability of infinitely
+many topplings at the origin. We use the subcritical regime
+\(0<\rho<\rho_c\). Our main finite system has \(N\) active particles placed
+independently and uniformly on \(C_L\), with multiple occupancy allowed.
+The distinction between \(N=\lfloor\rho L\rfloor\) and the actual density
+\(u=N/L\) matters for the smaller terms.
+
+\phantomsection\label{n:counts}
+Let \(\eta_i\) count the particles initially at site \(i\). Let
+\(\xi_i\) count the sleepers there at the end. For an interval \(I\)
+of \(\ell\) consecutive sites, write
+\[
+ X_I=\sum_{i\in I}\eta_i,\qquad
+ Y_I=\sum_{i\in I}\xi_i,\qquad D_I=Y_I-X_I,\qquad
+ d=\min(\ell,L-\ell),\qquad p=\ell/L.
+\]
+Both counts have mean \(Np\) by translation invariance and conservation.
+The initial count has variance \(Np(1-p)\). Even the sign of the change
+in variance deserves some care. For \(\ell=1\) the change equals
+\(-N(N-1)/L^2\), since a final site can hold at most one particle.
+For longer intervals the covariances between sites enter as well.
+
+\phantomsection\label{n:prob}
+We use \(\PP,\EE,\Var,\Cov\) for probability, expectation, variance
+and covariance. Write \(C,c\) for positive constants which can change from
+line to line. Unless stated otherwise they may depend on \(\lambda\)
+and on a compact density interval inside \((0,\rho_c)\).
+In bounds with \(O(\cdot)\) we allow the same dependence.
+A subscript indicates a specific dependence, as in \(O_\lambda(\cdot)\).
+We write \(\exp(x)=e^x\) and use natural logarithms \(\log x\).
+
+Levine and Silvestri \cite[Conjecture~27]{LS} ask how the number
+variance grows with the size of an observation window. Two earlier
+papers of the author concern the amount of activity during stabilization.
+For independent identically distributed subcritical counts on the
+line, Shmalo \cite[Theorem~1.1]{Third} proved that the expected number
+of instructions at the origin is finite exactly when the initial
+count at one site has a finite third moment. On the cycle, Shmalo
+\cite[Theorem~1.1 and Corollary~1.2]{Linear} proved that the total
+number of instructions has order \(L\) with probability tending to one
+at fixed subcritical density. The cycle result includes the case of
+prescribing the total number and placing the particles independently
+and uniformly.
+A bound on total activity allows a few edges to carry most of the
+traffic. Even a bound on the change of an interval count in mean square
+leaves its covariance with the initial count uncontrolled.
+
+The point-source bound of Hoffman, Johnson and Junge
+\cite[Proposition~8.7]{HJJ} suggests how to control individual edges.
+An excursion from a site with many particles can cross
+many edges. With uniform input we must also control the chance that
+many short excursions cover a long stretch of edges.
+
+Call an edge a cut if no particle jumps across it.
+We prove that for \(1\le m\le L\),
+\[
+ \PP\{\text{no cut among \(m\) consecutive edges}\}\le C e^{-cm}.
+\]
+Consequently one can approximate each boundary current by a function
+of the input in a small neighborhood. For distant windows the counts still
+depend on one another through the prescribed total. Translating
+one of the windows will cancel the resulting term.
+
+\begin{theorem}\label{th:interval}
+Suppose that \(u=N/L\) lies in such a compact interval. Uniformly in \(I\),
+for \(t\ge0\),
+\begin{equation}\label{eq:tails}
+ \PP\{|D_I|>t\}\le C e^{-ct}.
+\end{equation}
+There are real analytic functions \(B_u(d)\) of \(u\), one for each
+nonnegative integer \(d\), with a real analytic limit \(B_u(\infty)\).
+For \(L\) above a threshold depending only on \(\lambda\) and the compact interval,
+\begin{align}
+ \Var(Y_I)&=Np(1-p)+B_u(d)-\frac{u}{2L}\,\partial_u^2 B_u(d)
+                       +O(L^{-2}),\label{eq:main}\\
+ |B_u(d)-B_u(\infty)|&\le C e^{-cd}.\label{eq:bulk}
+\end{align}
+The limit \(B_u(\infty)\) corresponds to \(d\to\infty\).
+Here \(\partial_u\) denotes differentiation in the density at fixed
+\(d\). In particular \(cd\le \Var(Y_I)\le Cd\).
+\end{theorem}
+
+Even for an interval containing half the sites, stabilization changes
+the variance by a bounded amount. In particular the two endpoints
+account for the entire limiting correction. We now ask which part
+of this phenomenon persists when the weights vary from site to site.
+
+\phantomsection\label{n:weights}
+For real weights \(f=(f_i)_{i\in C_L}\) define
+\[
+ \eta(f)=\sum_i f_i\eta_i,\qquad
+ \xi(f)=\sum_i f_i\xi_i,\qquad
+ \nabla f_i=f_{i+1}-f_i,\qquad
+ \|\nabla f\|_2^2=\sum_i|\nabla f_i|^2 .
+\]
+For example, a proper nonempty interval indicator has gradient energy two.
+For a constant weight the two statistics coincide.
+
+\begin{theorem}\label{th:sign}
+For \(u\) in any compact interval as in Theorem~\ref{th:interval},
+\[
+ |\Var(\eta(f))-\Var(\xi(f))|\le C\|\nabla f\|_2^2 .
+\]
+There are constants \(u_0,c,C>0\) and a size threshold depending only on
+\(\lambda\) such that above that size, for \(2\le N\le u_0 L\) and
+\(\tau=N(N-1)/L^2\),
+\begin{equation}\label{eq:positive}
+ c\tau\|\nabla f\|_2^2
+ \le \Var(\eta(f))-\Var(\xi(f))
+ \le C\tau\|\nabla f\|_2^2 .
+\end{equation}
+Moreover \(B_u(\infty)\) extends analytically to \(u=0\) and
+\begin{equation}\label{eq:pairlimit}
+ B_u(\infty)=-\frac{1+\lambda}{\lambda}u^2+O_\lambda(u^3).
+\end{equation}
+\end{theorem}
+
+For \(N=0,1\) all the variances are unchanged. The lower bound in
+\eqref{eq:positive} is a low-density result. We do not know whether
+it stays positive for every fixed subcritical density.
+
+\begin{corollary}\label{th:bridge}
+\phantomsection\label{n:bridge}
+Under the hypotheses of Theorem~\ref{th:interval}, with probability
+tending to one,
+\[
+ c\log L\le \max_{I}|D_I|\le C\log L .
+\]
+\phantomsection\label{n:interpolate}
+Linearly interpolate the values
+\[
+ \mathcal Y_L(j/L)=\frac{Y_{[0,j)}-Nj/L}{\sqrt N},\qquad 0\le j\le L .
+\]
+Then \(\mathcal Y_L\) converges in distribution, in the uniform norm on
+continuous functions on \([0,1]\), to a standard Brownian bridge.
+\end{corollary}
+
+\begin{proof}
+Take a union bound in \eqref{eq:tails} over at most \(L(L+1)\)
+intervals for the upper bound.
+\phantomsection\label{n:block}
+For the lower bound first use independent
+Poisson input with mean \(u\). At any site the probability of starting
+with at least two particles is bounded below by a constant \(p_0>0\).
+Divide the cycle into disjoint blocks of
+\(a_L=\lfloor c_0\log L\rfloor\) sites with a possible remainder.
+For sufficiently small \(c_0>0\) the chance that no block has at least two
+particles at every site is at most
+\(\exp(-\lfloor L/a_L\rfloor p_0^{a_L})=o(L^{-1/2})\).
+The probability of the conditioning total is at least \(c/\sqrt L\).
+Hence with probability tending to one some block starts with at least
+\(2a_L\) particles and ends with at most \(a_L\).
+
+
+\phantomsection\label{n:empirical}
+For the initial counts, take \(N\) independent uniform
+points in \([0,1)\) and place each in the cell containing it.
+The corresponding process at the mesh points is the centered uniform
+empirical process. Donsker's theorem \cite{Donsker} and continuity of
+the limit give the same limit for its linear interpolation as the mesh
+vanishes. The first assertion bounds the uniform distance between the
+two interpolations by \(O(\log L)/\sqrt N\) with probability tending to one.
+\end{proof}
+
+\subsection*{Context and proof strategy}
+Levine and Silvestri's Conjecture~27 \cite{LS} predicts linear growth
+of the variance with volume below the critical density.
+Theorem~\ref{th:interval} gives this order in dimension one for intervals
+of length at most half the cycle. For longer intervals the fixed total
+makes the variance equal to that of the complement. An interval missing
+one site has the variance of a single site.
+
+Hoffman, Johnson and Junge \cite{HJJ} proved the density conjecture and
+gave exponential bounds for the spread of particles from a single site.
+Their gathering argument for the cycle is the starting point here.
+
+The \phantomsection\label{n:odometer}odometer counts the instructions used at a site. Johnson and Richey
+\cite{JR} obtained stretched exponential tails for the subcritical
+odometer with Bernoulli input.
+
+Sections~\ref{sec:gather} and~\ref{sec:cuts} construct local trials
+for a cut. If all promising trials fail, there must be disjoint,
+unusually large regions witnessing the failures.
+Section~\ref{sec:local} uses the gap bound to localize each boundary current.
+The cancellation and conditioning arguments in Sections~\ref{sec:kernel}
+and~\ref{sec:condition} then give the expansion in Theorem~\ref{th:interval}.
+The two-particle calculation in Section~\ref{sec:pair} gives the leading
+coefficient. Its Fourier transform yields the sign in Section~\ref{sec:sign}.
+Section~\ref{sec:checks} compares the formulas with exact and simulated
+counts. We end with open problems and a linked table of notation on
+page~\pageref{tab:symbols}.
+
+
+\section{From a point source to a cut}\label{sec:gather}
+
+\phantomsection\label{n:stacks}
+We use the sitewise instructions of Rolla \cite[Section~2]{Rolla}.
+At each site put an independent stack. Each instruction independently
+says sleep with probability \(\lambda/(1+\lambda)\), and jump in each of
+the two directions with probability \(1/(2(1+\lambda))\).
+A legal toppling at a site with an active particle consumes the next
+instruction. Sleep has no effect if more than one particle is present.
+For an acceptable toppling one may first wake a sleeper at the toppled site.
+Kill a particle on its first step out of a specified domain when using
+boundary sinks. Figure~\ref{fig:stacks} shows how a jump can make
+a later sleep instruction ineffective.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \a in {0,4.8,9.6} {
+  \draw (\a-1.08,0)--(\a+1.08,0);
+  \foreach \b in {-1,0,1} \node[peg] at (\a+\b,0) {};
+ }
+ \node[fullnode] at (-1,.38) {};
+ \node[draw,circle,inner sep=1.1pt] at (0,.38) {\scriptsize s};
+ \draw[requestarr] (-.83,.39)--(-.24,.39);
+ \node[fullnode] at (4.8,.38) {};
+ \node[fullnode] at (4.8,.67) {};
+ \node[fullnode] at (9.6,.38) {};
+ \node[fullnode] at (9.6,.67) {};
+ \draw[requestarr] (1.48,.32)--node[above]{arrival} (3.30,.32);
+ \draw[requestarr] (6.13,.32)--node[above]{sleep} (8.24,.32);
+ \node at (0,-.55) {one sleeper};
+ \node at (4.8,-.55) {two active};
+ \node at (9.6,-.55) {two active};
+\end{tikzpicture}
+\caption[Awakening after a jump]{A jump onto a sleeper wakes it. The next sleep instruction
+at that site is used up even though the two particles stay awake.}
+\label{fig:stacks}
+\end{figure}
+
+\phantomsection\label{n:abelian}
+The least action and abelian properties
+\cite[Lemmas~2.1, 2.4 and 2.5]{Rolla}
+give three facts used below. Legal stabilizations have the same sitewise
+toppling counts and outcome. Their counts are at most those of any
+acceptable stabilization. Counts increase weakly on enlarging the
+domain or adding active particles. At a given site the jumps in each
+direction are counted in a prefix of the stack, so these comparisons hold
+for each directional jump count. Stabilization on the cycle with \(N<L\)
+is almost sure. For example, from any state one can move an excess
+particle at a multiply occupied site to a nearest hole, leaving one
+particle behind at every visited occupied site. Repeat until the
+particles occupy distinct sites and then prescribe sleep. This uses
+a bounded number of transitions for fixed \(L,N\), with a uniformly
+positive probability on the finite state space. The same argument
+works for \(N=L\). See also Basu et al.\ \cite{BGHR} for the cycle model.
+
+\phantomsection\label{n:cut}
+A \emph{cut} is an edge across which there are no jumps in either
+direction. On the line we take the increasing limit of directional
+counts in finite killed intervals. On the cycle as on the line a
+zero signed current need not be a cut. Two jumps in opposite
+directions suffice to see the difference, as in Figure~\ref{fig:cut}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+ \foreach \v in {0,4.8,9.6}{
+ \draw (\v-1.35,0)--(\v+1.35,0);
+ \foreach \i in {-1.2,-.4,.4,1.2} \node[peg] at (\v+\i,0) {};
+ \draw[miss] (\v,-.43)--(\v,.88);
+ }
+ \draw[requestarr] (-1.2,.16) to[bend left=48](-.4,.16);
+ \draw[requestarr] (.4,.16) to[bend left=48](1.2,.16);
+ \draw[requestarr] (4.35,.3)--(5.25,.3);
+ \draw[requestarr] (5.25,.68)--(4.35,.68);
+ \draw[requestarr] (9.15,.3)--(10.05,.3);
+ \draw[requestarr] (9.15,.68)--(10.05,.68);
+ \node at (0,-.8) {cut};
+ \node at (4.8,-.8) {two crossings, net zero};
+ \node at (9.6,-.8) {two crossings, net two};
+\end{tikzpicture}
+\caption[A cut and a crossing]{Each dashed line marks the edge being tested. The cut on the
+left permits a restriction of the legal schedule to either side.}
+\label{fig:cut}
+\end{figure}
+
+\phantomsection\label{n:parameters}
+Fix an upper density \(\bar\rho<\rho_c\) with \(\bar\rho>0\).
+For the cut argument we allow all densities in \([0,\bar\rho]\)
+for independent Poisson initial counts, and any compact subinterval
+of \((0,\bar\rho]\) for fixed-total input.
+Choose \(\bar\rho<a<b<\rho_c\). The following bound is the
+probabilistic input to the construction.
+
+\begin{lemma}\label{lem:source}
+Place at most \(\lfloor aw\rfloor\) active particles at the center
+of an interval of odd cardinality \(w\). Use fresh stacks and
+stabilize with boundary sinks. The probability of any ejection is
+at most \(Ce^{-cw}\).
+\end{lemma}
+\begin{proof}
+Theorem~1.1\phantomsection\label{n:hjj} of Hoffman, Johnson and Junge \cite{HJJ} identifies their
+layer density \(\rho_*\) with the fixed-energy critical density.
+Theorem~1 of Rolla, Sidoravicius and Zindy \cite{RSZ} identifies the
+critical density for stationary ergodic inputs at fixed jump law and
+sleep rate, in particular for the Poisson input used here.
+Thus \(\rho_*=\rho_c\). By monotonicity use
+\(M=\lfloor aw\rfloor\) particles. Proposition~8.7 of \cite{HJJ},
+with density decrement \(\rho_*-b\), places the sites visited by that
+point source on the line within distance \(M/(2b)\) of the center,
+except with probability \(Ce^{-cM}\). For large \(w\) that distance
+is at most \((w-1)/2\). A killed process uses the same stacks until
+the first ejection. Increase the constant for the bounded remaining
+widths.
+\end{proof}
+
+\subsection{A local failure event}
+
+\phantomsection\label{n:gaps}
+Select sites called sources. Consecutive sources are separated by
+gaps measured in edges. Suppose all ratios of neighboring gaps are
+at most \(1+10\epsilon\) in either direction, where
+\(0<\epsilon<1/40\) and \(\bar\rho(1+10\epsilon)<a\).
+Take all gaps sufficiently large in terms of these parameters.
+For each source with incident gaps \(g,g'\), use the centered box
+of radius \(b_{\mathrm{box}}=\lfloor(\min(g,g')-1)/2\rfloor\)
+and width \(w=2b_{\mathrm{box}}+1\). These boxes are disjoint.
+
+\phantomsection\label{n:gather}
+Gather the particles of each open gap at its two endpoints
+as in Figure~\ref{fig:gather}.
+Keep particles at sources in place. In the interior choose an order
+of starting labels using only that gap. Move one label at a time,
+continuing past a sleep by an acceptable toppling, until it reaches
+an endpoint. A jump that arrives at a source leaves the arriving
+particle active. This stage only queries stacks inside the open gap.
+The next unused instructions remain independent with the original
+law, conditionally on everything revealed. Indeed at each step
+the site of the next instruction is determined by the past. This
+gives the assertion for every finite history, and the stopped histories
+are almost surely finite in each gap.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.57cm,y=.66cm]
+ \draw (0,0)--(20,0);
+ \foreach \i in {0,...,20}\node[peg,inner sep=1.05pt] at (\i,0){};
+ \foreach \i in {0,9,20}\node[fullnode] at (\i,0){};
+ \draw[activepath] (4.6,-.42)--(4.6,.42)--(13.4,.42)--(13.4,-.42)--cycle;
+ \draw[requestarr] (3,.2) to[bend left=43] (0,.2);
+ \draw[requestarr] (6,.2) to[bend left=50] (9,.2);
+ \draw[requestarr] (14,.2) to[bend right=35] (9,.2);
+ \draw[requestarr] (15,.2) to[bend left=38] (20,.2);
+ \foreach \i in {3,6,14,15}\node[fullnode] at (\i,.2){};
+ \draw (0,-.78)--node[below]{\(g=9\)}(9,-.78)--node[below]{\(g'=11\)}(20,-.78);
+ \foreach \i in {0,9,20}\draw(\i,-.6)--(\i,-.96);
+ \node at (9,1.91){source};
+\end{tikzpicture}
+\caption[Gathering particles at sources]{Gathering from the two gaps. Arrows indicate the chosen
+endpoint of each sample path. The heavy box contains the nine sites
+used to test the middle source.}
+\label{fig:gather}
+\end{figure}
+
+\phantomsection\label{n:load}
+Let \(K_{\mathrm{src}}\) be the number gathered at one source, including
+its initial particles. A label at distance \(x\) along a gap of length
+\(g\) reaches the far end with probability \(x/g\), by the elementary
+ruin formula for a symmetric walk. Successive paths use fresh instructions.
+For density \(u\) the mean load is
+\[
+ u\left(1+\frac{g-1}{2}+\frac{g'-1}{2}\right)=u(g+g')/2 .
+\]
+Independent Poisson input gives a Poisson load by thinning, and
+independent uniform starts at fixed total give a binomial load.
+In the Poisson case imposing emptiness of a specified open gap can
+only lower the mean and preserves the Poisson law.
+
+\phantomsection\label{n:failure}
+A source fails if \(K_{\mathrm{src}}>\lfloor aw\rfloor\) or if its
+isolated box ejects any particle on stabilizing that load with
+the remaining stacks. Since \(w\ge\min(g,g')-1\), the mean divided by
+\(w\) is bounded away from \(a\) on the lower side for sufficiently
+large gaps. A Chernoff bound and Lemma~\ref{lem:source} give
+\begin{equation}\label{eq:failure}
+ \PP\{\text{the source fails}\}\le Ce^{-cw}.
+\end{equation}
+This event is a function of the initial data and stacks of the
+two incident closed gaps. The same estimate applies under the
+Poisson conditioning just described. Failures at neighboring sources
+may be dependent.
+
+
+\section{Exponential gaps between cuts}\label{sec:cuts}
+
+We first give a single edge a positive chance of being a cut.
+The main difficulty is getting an exponential bound for the
+failure of many such trials, since two trials can use the same stacks.
+
+\begin{proposition}\label{prop:gap}
+With the density conventions of Section~\ref{sec:gather}, on the line
+with independent Poisson input or on the cycle with fixed total,
+\begin{equation}\label{eq:gap}
+ \PP\{\text{no cut among \(m\) consecutive edges}\}\le Ce^{-cm}.
+\end{equation}
+This also holds on a cycle with independent Poisson input, with no cuts
+declared if the total exceeds \(L\). On either cycle take \(1\le m\le L\).
+\end{proposition}
+
+\subsection{A growing family of gaps}
+
+\phantomsection\label{n:candidate}
+Fix a candidate edge, taken to be \((0,1)\) after translation.
+Choose a large even integer \(r_0>1/\epsilon\). Start with sources
+at \(-r_0/2,r_0/2\). On each side of this central gap take further gaps
+of lengths
+\[
+ h_0=r_0,\qquad h_{j+1}=\lceil(1+\epsilon)h_j\rceil,\qquad j\ge0 ,
+\]
+starting the sides with \(h_1\). The ratio of successive lengths is at
+most \(1+2\epsilon\). From now on \(r_0\) is fixed independently of
+the cycle length.
+
+\phantomsection\label{n:close}
+On the cycle take the largest \(j\) with
+\(U=r_0+2\sum_{i=1}^j h_i\le L/2\). We only need large \(L\).
+Put \(h=h_j\) and \(W=L-U\). Backward geometric summation gives
+\(U\le 2(1+\epsilon)h/\epsilon\), so maximality gives
+\(h\ge c_\epsilon L\). In the other direction,
+\[
+ h-r_0\le 2\epsilon\sum_{i=0}^{j-1} h_i
+       \le \epsilon(U+r_0)\le \epsilon L .
+\]
+For large \(L\), \(k_{\mathrm{end}}=\lfloor W/h\rfloor\ge 1/(5\epsilon)\).
+Close the cycle with \(k_{\mathrm{end}}\) gaps as equal in length as possible.
+Each has length between \(h\) and
+\((1+1/k_{\mathrm{end}})h+1\le (1+6\epsilon)h\). The ratio condition in
+Section~\ref{sec:gather} holds also at these joins.
+Figure~\ref{fig:gaps} shows the placement near the central gap.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.85cm,y=.7cm]
+ \draw (-7,0)--(7,0);
+ \foreach \v in {-6.5,-4.07,-2.22,-.73,.73,2.22,4.07,6.5}
+   \node[fullnode] at (\v,0) {};
+ \draw[miss] (0,-.9)--(0,.11);
+ \foreach \v/\t in {0/r_0,1.475/h_1,-1.475/h_1,3.145/h_2,-3.145/h_2,5.285/h_3,-5.285/h_3}
+   \node at (\v,.44){\(\t\)};
+ \foreach \v/\w in {-.73/.56,.73/.56,-2.22/.62,2.22/.62,-4.07/.79,4.07/.79}
+  \draw[activepath] (\v-\w,-.41)--(\v+\w,-.41);
+ \node at (0,-1.30) {candidate};
+ \draw[requestarr] (-3.4,-1)--(-4.0,-.55);
+ \node[anchor=east] at (-3.38,-1.1){box};
+\end{tikzpicture}
+\caption[Placement of the sources]{The construction about one edge. Dots are sources and
+the short heavy segments mark their boxes. Growth is exaggerated to
+show the increasing scales. No box straddles the central edge.}
+\label{fig:gaps}
+\end{figure}
+
+\phantomsection\label{n:criterion}
+If the open central gap starts empty and every source succeeds,
+the candidate is a cut. Indeed no gathering path can cross it.
+No isolated stabilization crosses it either. The disjoint boxes and
+the absence of ejections give an acceptable stabilization, so least
+action applies. On the line truncate at two distant sources, using
+those sources as sinks. Gather in every complete gap between them
+and stabilize the internal sources. Each internal source uses precisely
+the local data in the failure events. The argument holds along an
+exhaustion, so monotonicity proves the assertion on the line.
+For an overfilled cycle success of all sources is impossible.
+
+\phantomsection\label{n:radius}
+For each source put \(R=1+\max_x\operatorname{dist}(0,x)\), where
+\(x\) ranges over its two incident closed gaps, using graph distance.
+Its failure is determined by the ball of radius \(R\) at the left
+endpoint of the candidate edge. We have \(R\le C_\epsilon w\).
+Indeed partial sums of gap lengths on one side are bounded by a
+constant times their last term, and at the closing gaps
+\(w\ge c_\epsilon L-1\). At most \(2R+1\) sources can have the
+same \(R\). By \eqref{eq:failure}, after absorbing this factor into
+the exponential,
+\begin{equation}\label{eq:radius}
+ \PP\{\text{some failure of radius \(R\) at a given candidate}\}
+ \le Ce^{-cR}.
+\end{equation}
+
+\subsection{Many local trials}
+
+\phantomsection\label{n:passing}
+Call a candidate passing at scale \(s\ge r_0\) if the central gap
+is empty in its interior and no failure of radius at most \(s\)
+occurs there. This test uses only the ball of radius \(s\).
+Under independent Poisson input the passing probability is at least
+\[
+ p_*=\tfrac12\exp(-\bar\rho(r_0-1))
+\]
+uniformly in \(s\) and large \(L\). In fact conditional on emptiness
+the sum of the failure bounds in \eqref{eq:failure} can be made
+less than \(1/2\) by the original choice of \(r_0\).
+There are at most two sources per side scale up to a fixed factor,
+their widths grow at least geometrically up to rounding, and the
+number of closing gaps is bounded in terms of \(\epsilon\).
+
+\phantomsection\label{n:condition}
+One observation passes joint bounds to the fixed-total model.
+If an event uses the counts and stacks on a deterministic set of
+\(k\le L/2\) sites with initial sum \(S\), its probability under
+conditioning the full Poisson sum to \(N=uL\) is obtained by
+weighting the product law by
+\begin{equation}\label{eq:ratio}
+ W_{L,k}(S)=\frac{\PP\{\Poi(u(L-k))=N-S\}}
+                   {\PP\{\Poi(uL)=N\}} .
+\end{equation}
+\phantomsection\label{n:poi}
+Here \(\Poi(v)\) denotes a Poisson variable of mean \(v\).
+The numerator is at most \(C/\sqrt L\) and the denominator at least
+\(c/\sqrt L\), by Stirling's formula on the compact range of
+positive densities. Thus each such joint bound costs a single
+constant, regardless of the number of trials it involves.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Truncate each trial to a fixed neighborhood. There will usually be
+many successful truncated trials. For all of them to fail at larger
+scales, a collection of disjoint failure balls must cover a
+substantial length after enlargement.
+\phantomsection\label{n:grid}
+On the cycle first take \(m\le L/10\).
+Fix a large integer \(s\), to be chosen at the end. It suffices to
+consider \(m\) large compared with \(s\). On the arc of \(m\) edges
+place \(n\) candidates at spacing \(2s+3\), with
+\(m/(10s)\le n\le m/s\). \phantomsection\label{n:rate}
+The tests at scale \(s\) are independent
+under the Poisson law. Except on an event of probability
+\(Ce^{-c_s m}\), at least \(p_* n/2\) pass, by the Chernoff bound.
+The same estimate follows on conditioning by \eqref{eq:ratio}, since
+all these tests use at most \(m+2s+2\le L/2\) sites on a cycle.
+
+If there is no cut, every passing candidate must have a failure of
+radius \(R>s\). The chance of any such failure with \(R\ge m\)
+is bounded by \(Ce^{-cm}\), summing \eqref{eq:radius} over candidates
+and radii. Here we use \eqref{eq:radius} directly under the law in
+question, since a large ball need not fit in half the cycle.
+
+\phantomsection\label{n:packing}
+Choose one remaining failure ball for each passing candidate.
+Select a ball of greatest radius, discard all balls intersecting it,
+and repeat. The retained balls are disjoint. Their enlargements by a
+factor of three cover all the passing centers
+(Figure~\ref{fig:packing}). Each enlargement
+covers at most \(1+6R/(2s+3)\le4R/s\) centers. Thus the sum of
+retained radii is at least \(\kappa m\), where
+\(\kappa=p_*/80\) is independent of \(s\).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.78cm,y=.66cm]
+ \foreach \v in {0,...,15}\node[peg,inner sep=1pt] at (\v,0){};
+ \foreach \v in {2,4,7,9,10,13}\node[fullnode]at(\v,0){};
+ \foreach \v/\r/\y in {2/1.65/.55,4/2.4/1.1,7/1.48/.55,9/1.9/1.1,10/1.15/.55,13/1.55/1.1}{
+  \draw (\v-\r,\y+.09)--(\v-\r,\y)--(\v+\r,\y)--(\v+\r,\y+.09);
+  \draw[thin] (\v,\y-.12)--(\v,\y+.12);}
+ \foreach \v/\r in {4/2.4,9/1.9,13/1.55}
+  \draw[activepath] (\v-\r,-.54)--(\v+\r,-.54);
+ \node at (7.5,-1.12) {disjoint selection};
+\end{tikzpicture}
+\caption[Selection of disjoint failure balls]{Each passing center (solid dot) needs a failure ball if
+there is no cut. The three selected balls cover their discarded
+neighbors after tripling the radii.}
+\label{fig:packing}
+\end{figure}
+
+All retained balls lie in a deterministic arc of at most
+\(3m+2\le L/2\) sites on a cycle. \phantomsection\label{n:joint}
+For any specified disjoint family,
+the probability of the corresponding failures is bounded by
+\(C_0\prod_R Ce^{-cR}\), with a factor for each ball, using
+independence under the product law followed, when needed, by
+\eqref{eq:ratio}. To sum these bounds use
+\(\exp(c(\sum R-\kappa m)/2)\ge1\) on the families in question.
+Only now drop the disjointness restriction. Each candidate contributes
+either no ball or one radius, giving the upper bound
+\[
+ C_0e^{-c\kappa m/2}
+ \left(1+\sum_{R>s}Ce^{-cR/2}\right)^n .
+\]
+Choose \(s\) so large that the logarithm of the parenthesis is
+less than \(c\kappa/4\). This proves the exponential bound.
+For \(m>L/10\) use a subarc of length \(\lfloor L/10\rfloor\).
+Increasing the prefactor covers the remaining bounded sizes.
+\end{proof}
+
+
+\section{Localization and the two endpoints}\label{sec:local}
+
+\phantomsection\label{n:current}
+Orient the edges in the direction of increasing indices. Let \(J_i\)
+be the number of jumps from \(i\) to \(i+1\) minus the reverse count.
+On the line, Proposition~\ref{prop:gap} gives cuts on both sides of
+every site almost surely. Between two such cuts, a sufficiently large
+finite stabilization restricts to a legal stabilization of the
+intervening finite interval. Indeed, no instruction used in it sends
+a particle through either cut, and the same holds on the outside.
+The restricted sequence ends in a stable state and uses just the
+original stacks in that interval. The abelian property therefore
+fixes all its toppling counts, independently of the larger domain.
+This proves existence of the line variables used below. Conservation
+on the line and on a cycle of total at most \(L\) gives
+\begin{equation}\label{eq:div}
+ D_i=\xi_i-\eta_i=J_{i-1}-J_i,\qquad
+ D_{[a,b]}=J_{a-1}-J_b .
+\end{equation}
+\phantomsection\label{n:ends}
+Here \([a,b]\) denotes the consecutive sites from \(a\) through \(b\)
+in the chosen direction, including the endpoints.
+
+\subsection{A tail bound without a moment estimate for windings}
+
+\phantomsection\label{n:currenttail}
+A cut among the next \(r\) edges after edge \(i\) bounds \(|J_i|\) by
+the larger of \(r\) and the initial mass on \([i+1,i+r]\), by
+\eqref{eq:div}. The initial mass is Poisson or binomial of mean
+at most \(r\). For \(t\) large use \(r=\lfloor t/8\rfloor\) and
+a Chernoff bound to obtain
+\(\PP\{|J_i|>t/2\}\le Ce^{-ct}\) on the line, and on the fixed-total
+cycle for \(t\le N\). This proves \eqref{eq:tails}, since
+\(|D_I|\le N\) on that cycle. For \(t>N\) we make no assertion
+here about the cycle current. On the line \(J_i\) is integrable,
+so translation invariance in \eqref{eq:div} gives
+\(\EE\xi_i=\EE\eta_i\).
+
+\subsection{Using only a finite window}
+
+\phantomsection\label{n:killed}
+For an integer \(r\ge1\), write \(\xi_i^{(r)}\) for the final
+occupation in the stabilization killed outside \([i-r,i+r]\).
+Write \(J_i^{(r)}\) for the signed current across edge \(i\) when
+the killing window is \([i-r,i+1+r]\). Windows on a cycle are
+taken short enough to embed without identifications. Use the same
+initial data and stacks for all these experiments. For a Poisson
+cycle we set \(\xi_i=0\) at every site in the event of overload
+(total greater than \(L\)). We need no global current on this event.
+Figure~\ref{fig:restriction} illustrates why cuts on either side of a
+site let us read its final occupation from a finite window.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.72cm,y=.75cm]
+ \foreach \y/\lo/\hi in {0/3/13,1.65/0/16}{
+  \draw (\lo,\y)--(\hi,\y);
+  \foreach \x in {0,...,16}{\ifnum\x<\lo\relax\else\ifnum\x>\hi\relax\else\node[peg] at (\x,\y){};\fi\fi}
+  \draw[activepath] (6,\y)--(10,\y);
+  \draw[miss] (5.5,\y-.45)--(5.5,\y+.46);
+  \draw[miss] (10.5,\y-.45)--(10.5,\y+.46);
+  \node[fullnode] at (8,\y){};
+ }
+ \draw (2.5,0)--(2.9,0) (13.1,0)--(13.5,0);
+ \draw[very thick] (2.5,-.21)--(2.5,.21) (13.5,-.21)--(13.5,.21);
+ \node at (8,2.15){site \(i\)};
+ \node at (8,.82){same restricted stabilization};
+ \node at (2.5,-.6){sink};
+ \node at (13.5,-.6){sink};
+ \node at (5.5,-.6){cut};
+ \node at (10.5,-.6){cut};
+\end{tikzpicture}
+\caption[Stabilizing between cuts]{The two cuts in the full system (top) persist in the
+smaller killed system (bottom). Both sequences restrict to the same
+input on the heavy segment.}
+\label{fig:restriction}
+\end{figure}
+
+\begin{lemma}\label{lem:local}
+Under each law of Proposition~\ref{prop:gap}, the probability of
+disagreement between either local variable and its full counterpart
+is at most \(Ce^{-cr}\), counting overload as disagreement.
+For each fixed \(p'\ge1\),
+\[
+ \big\|J_i^{(r)}\big\|_{p'}\le C_{p'}(1+r),\qquad
+ \|V\|_{p'}=(\EE|V|^{p'})^{1/p'} .
+\]
+\end{lemma}
+
+\begin{proof}
+Each buffer has \(r\) edges in which to find a cut. By monotonicity
+the two cuts, when present, persist in the smaller window.
+Restriction between them gives agreement as above. Apply
+\eqref{eq:gap} twice. In the killed system each particle contributes
+at most one in absolute net crossings, since its crossings alternate.
+The initial mass of the window has the stated moment bound.
+\end{proof}
+
+\phantomsection\label{n:decouple}
+Two consequences on the Poisson line help describe what the lemma
+says about dependence. The joint law of the final occupations on
+\((-\infty,0]\) and \([m,\infty)\), \(m\ge 1\), is within
+\(Ce^{-cm}\) in total variation of the product of the two marginal
+laws. To see this, replace each site variable by its killed version
+of radius \(\lfloor m/3\rfloor\) plus its distance from the nearer
+endpoint of its own half-line. For large \(m\) the two collections
+use disjoint data. Summing the disagreement probabilities gives
+the bound for their joint law, and the same coupling works for each
+marginal. Here total variation is the supremum of probability
+differences over measurable events.
+
+At a fixed positive input density \(u\), independently resampling
+the data at the origin or adding one active particle there changes
+no final occupation outside \((-m,m)\) except on an event of
+probability \(Ce^{-cm}\). Use radius \(\lfloor |i|/2\rfloor\)
+at site \(i\). \phantomsection\label{n:bias}
+The local versions coincide, and the changed input
+either has its old law or has density \(\eta_0/u\) relative to it.
+Apply Cauchy--Schwarz to this square-integrable density and sum the
+two error bounds over the sites. These are probabilistic statements.
+A pair of observed cuts need not protect a window against arbitrary
+changes to the exterior.
+
+\section{An exponentially localized covariance difference}\label{sec:kernel}
+
+\phantomsection\label{n:kernels}
+Use \(\EE_{L,N}\) for fixed total on the cycle and \(\EE_u\)
+for independent Poisson counts of mean \(u\) on the line.
+At separation \(z\) define
+\[
+ F(z)=\xi_0\xi_z-\eta_0\eta_z,\qquad
+ K_{L,N}(z)=\EE_{L,N}F(z),\qquad K_u(z)=\EE_u F(z).
+\]
+These are differences of covariances, by equality of the means.
+Use shortest representatives
+\(\mathcal Z_L=\Z\cap(-L/2,L/2]\) for cycle differences.
+For the auxiliary Poisson cycle let \(A_{L,z}(u)\) be the expectation
+of \(F(z)\), with the overload convention of Section~\ref{sec:local}.
+This last expectation is defined without subtracting means.
+
+\begin{proposition}\label{prop:localized}
+Uniformly in the stated subcritical ranges,
+\[
+ |K_{L,N}(z)|+|K_u(z)|\le Ce^{-c|z|},\qquad z\in\mathcal Z_L .
+\]
+The line estimate holds for all \(z\in\Z\).
+The line kernel is analytic in the density, including at zero.
+Every point in \([0,\rho_c)\) has a complex neighborhood on which
+\begin{equation}\label{eq:analytic}
+ |K_v(z)|\le Ce^{-c|z|},\qquad
+ |A_{L,z}(v)-K_v(z)|\le Ce^{-cL}\quad (z\in\mathcal Z_L).
+\end{equation}
+\end{proposition}
+
+\subsection{Cancellation in disjoint windows}
+
+\phantomsection\label{n:increments}
+Approximate the difference of two covariances by \(H_r(z)\).
+Set \(H_0(z)=0\) and for \(r\ge1\) put
+\begin{align}
+ H_r(z)&=(J_{-1}^{(r)}-J_0^{(r)})\xi_z^{(r)}
+          +\eta_0(J_{z-1}^{(r)}-J_z^{(r)}),\label{eq:hr}\\
+ V_r(z)&=H_r(z)-H_{r-1}(z).\label{eq:vr}
+\end{align}
+\phantomsection\label{n:last}
+On cycles use \(1\le r\le r_L=\lfloor L/32\rfloor\).
+For all three laws,
+\begin{equation}\label{eq:l2}
+ \|F(z)-H_r(z)\|_2+\|V_r(z)\|_2\le Ce^{-cr}.
+\end{equation}
+In fact \eqref{eq:div} gives
+\(F(z)=D_0\xi_z+\eta_0D_z\). With the exception probability in
+Lemma~\ref{lem:local}, all terms agree with the local ones,
+including the occupation at \(z\). On overload include the whole
+event in this exception. The fourth norms of \(F,H_r\) grow at most
+linearly in \(1+r\), by the lemma, the bounded occupation and
+Hölder's inequality using eighth moments. This proves
+\eqref{eq:l2} by Cauchy--Schwarz and then subtraction.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.78cm,y=.91cm]
+ \foreach \y in {0,1.32} {
+  \draw (0,\y)--(15,\y);
+  \foreach \x in {0,...,15} \node[peg,inner sep=1.1pt] at (\x,\y){};
+  \foreach \x in {10,...,14}\node[fullnode,inner sep=1.55pt]at(\x,\y){};
+  \draw[activepath] (9.7,\y-.27)--(14.3,\y-.27);
+ }
+ \draw[activepath] (.7,1.05)--(6.3,1.05);
+ \draw[activepath] (1.7,-.27)--(7.3,-.27);
+ \draw[requestarr] (3.5,.83)--(4.5,.27);
+ \node at (3.5,1.81) {\(J_{-1}^{(r)}\)};
+ \node at (4.5,-.76) {\(J_{0}^{(r)}\)};
+ \node at (12,1.81){\(\xi_z^{(r)}\)};
+ \node at (12,-.76){\(\xi_z^{(r)}\)};
+\end{tikzpicture}
+\caption[Translating a local window]{Shifting one window and keeping the distant one fixed
+preserves the joint input law. At fixed total the two windows can
+be dependent. The top and bottom products still have equal means.}
+\label{fig:translation}
+\end{figure}
+
+\phantomsection\label{n:translation}
+For \(|z|>2r+4\) the expectation of \(H_r(z)\) is exactly zero.
+The two windows used for the currents at the origin are translates
+of each other (Figure~\ref{fig:translation}). Each is disjoint from the occupation window at \(z\).
+There is a permutation of sites translating the first current window
+onto the second and fixing the distant window pointwise.
+The joint initial counts are exchangeable and the stacks are iid,
+so the two product expectations coincide. The same argument applies
+to the currents near \(z\) paired with \(\eta_0\). This reasoning
+also gives \(\EE V_r(z)=0\) in this range. The separate translated
+windows in \eqref{eq:hr} are important. Using two currents from one
+common window would spoil the permutation argument.
+
+By \eqref{eq:l2} the expectations of the increments are exponentially
+summable. On the line they give the full kernel. On a cycle the
+remaining error after \(r_L\) is \(Ce^{-cL}\). The vanishing just
+proved gives the real estimates in Proposition~\ref{prop:localized}.
+If \(|z|\le 2r+4\), the sites used by \(V_r(z)\) fit in an interval
+of at most \(4r+10\) sites. In particular for all sufficiently large
+\(L\) this interval embeds in the cycle and uses at most half its
+sites. Its Poisson law agrees with the corresponding line law.
+
+\subsection{Complex densities}
+
+\phantomsection\label{n:analytic}
+For \(k\) sites with total \(S\), the change from independent
+Poisson input of mean \(u>0\) to complex parameter \(v\) is expressed
+by the entire function
+\[
+ M_{k,S}(v;u)=\exp(k(u-v))(v/u)^S,\qquad
+ \|M_{k,S}(v;u)\|_2=\exp\{k|u-v|^2/(2u)\}.
+\]
+The norm is under the input of mean \(u\), by the Poisson generating
+function. Weighting any square-integrable local variable by \(M_{k,S}\)
+and taking its expectation gives an entire function, by locally uniform
+convergence of the sum over \(S\). In particular the vanishing for
+disjoint windows continues to hold.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:localized}]
+In the nonvanishing range apply Cauchy--Schwarz with \(k\le4r+10\)
+to each increment on the line. On a sufficiently small disk about
+\(u\) the likelihood cost consumes at most half of the exponential
+rate in \eqref{eq:l2}. The resulting series of expectations converges
+normally and has the first bound in \eqref{eq:analytic}.
+The Poisson-cycle series through \(r_L\) is identical, term by term.
+For the difference \(F-H_{r_L}\) use the likelihood on all \(L\)
+sites. Reducing the disk if necessary leaves the error exponentially
+small in \(L\). All product-law rates are uniform as \(u\) decreases
+to zero. In both estimates one may therefore use radius \(2u\)
+for sufficiently small positive \(u\), since \((2u)^2/(2u)=2u\).
+This supplies a neighborhood of zero. The analytic functions agree
+on overlaps by their values at positive real parameters.
+\end{proof}
+
+\section{Conditioning on the total count}\label{sec:condition}
+
+\phantomsection\label{n:symbol}
+The conditioning correction can be written using derivatives of
+the line kernel alone. Define polynomials \(\mathcal D_j(u,t)\)
+by the formal power series
+\begin{equation}\label{eq:symbol}
+ \sum_{j\ge0}y^j\mathcal D_j(u,t)
+ =\exp\left(u\sum_{i\ge1}
+             \frac{(-1)^i t^{i+1}y^i}{i+1}\right).
+\end{equation}
+For example \(\mathcal D_0=1\), \(\mathcal D_1=-ut^2/2\) and
+\(\mathcal D_2=ut^3/3+u^2t^4/8\). In
+\(\mathcal D_j(u,\partial_u)G(u)\), every derivative acts only on
+\(G\). This is a form of Poisson--Charlier expansion
+\cite{FHZ}. Here the local window can grow with the total length.
+
+\begin{theorem}\label{th:compare}
+For \(u=N/L\) in a compact subinterval of \((0,\rho_c)\), fixed
+integer \(h\ge0\) and \(z\in\mathcal Z_L\),
+\begin{equation}\label{eq:compare}
+ K_{L,N}(z)=\sum_{j=0}^h L^{-j}
+  \mathcal D_j(u,\partial_u)K_u(z)
+ +O_h\bigl(L^{-h-1}e^{-c|z|}\bigr).
+\end{equation}
+The notation \(O_h(\cdot)\) allows a constant \(C_h\) depending
+also on the order \(h\). The same expansion holds for
+\(\Var(Y_I)-\Var(X_I)\) with \(K_u(z)\) replaced by
+\begin{equation}\label{eq:boundary}
+ B_u(d)=-\sum_{z\in\Z}\min(d,|z|)K_u(z)
+\end{equation}
+and error \(O_h(L^{-h-1})\) uniform in \(I\).
+For \(d=\infty\) use the weight \(|z|\).
+\end{theorem}
+
+\subsection{The local likelihood}
+
+We expand the cost of fixing the total while looking at a window
+of \(k\) sites. Only the number of particles initially in the window
+affects this cost.
+
+\phantomsection\label{n:likelihood}
+For \(1\le k\le L/2\) the likelihood in \eqref{eq:ratio} is
+\[
+ W_{L,k}(s)=e^{uk}(1-k/L)^{N-s}
+             \prod_{a=0}^{s-1}(1-a/N),\qquad s\ge0.
+\]
+An empty product is one, and a zero factor gives zero when \(s>N\).
+Replace \(1/L\) by \(y\) and \(N\) by \(u/y\). Use the branch of
+\(\log(1-ky)\) vanishing at zero. The singularity at \(y=0\) is
+removable. Write \(P_j(s)\) for the Taylor coefficients in \(y\),
+suppressing \(u,k\).
+For \(B=1+k+s\) and \(|y|\le c_1/B^2\) with \(c_1\) small,
+the logarithm of this function is \(O(|y|B^2)\).
+Indeed, \(uk\) cancels the constant term of
+\((u/y)\log(1-ky)\), the remainder is \(O(k^2|y|)\),
+and the two remaining contributions cost \(O(sk|y|+s^2|y|)\).
+Cauchy's estimate gives \(|P_j(s)|\le C_j B^{2j}\) and
+\begin{equation}\label{eq:rem}
+ W_{L,k}(s)=\sum_{j=0}^h L^{-j}P_j(s)
+           +O_h\left(B^{2h+2}L^{-h-1}\right).
+\end{equation}
+For \(1/L\le c_1/(2B^2)\) this is the Taylor remainder bound.
+Otherwise \(B^2/L\) is bounded below and the uniform bound on
+\(W_{L,k}\), together with the coefficient estimates, suffices.
+
+\phantomsection\label{n:symbolproof}
+If \(U\) is a local observable independent of \(u\) as a function
+of the counts and stacks, with finite second moment under the
+Poisson law of mean \(u\), set \(G(u)=\EE_u U\). We claim
+\begin{equation}\label{eq:symbolproof}
+ \EE_u[P_j(S)U]=\mathcal D_j(u,\partial_u)G(u).
+\end{equation}
+To identify these coefficients, fix \(k\) and rational \(u>0\)
+in our density range and take \(U=(1+t/k)^S\). Let \(L\) tend to
+infinity through multiples of the denominator of \(u\).
+The Poisson expectation is \(e^{ut}\), and the conditioned
+expectation is \((1+t/L)^{uL}\). The conditioned expectation
+divided by the Poisson expectation has series \eqref{eq:symbol} at \(y=1/L\). The remainder in
+\eqref{eq:rem} can be integrated against this \(U\) for every fixed
+complex \(t\). Uniqueness of expansion gives \eqref{eq:symbolproof}
+on these generating functions. Comparing coefficients of powers
+of \(1+t/k\) gives it for each indicator of \(S=s\). Given \(S\),
+the distribution of the input is independent of \(u\).
+Multiply by the conditional mean of \(U\) and sum.
+Differentiating the Poisson probabilities a fixed number of times
+costs only a polynomial in \(s\), so Cauchy--Schwarz justifies the
+sums. This proves the identity at every density \(u=N/L\) we use.
+
+\begin{proof}[Proof of \eqref{eq:compare}]
+Apply \eqref{eq:rem} and \eqref{eq:symbolproof} to
+\(U=V_r(z)\) for \(1\le r\le r_L\), retaining just terms with
+\(|z|\le2r+4\). The discarded expectations vanish under both laws,
+and the Poisson expectations vanish identically as functions of the
+parameter. In the retained terms \(k\le4r+10\).
+The Poisson moment bound
+\(\|(1+k+S)^{2h+2}\|_2\le C_h(1+k)^{2h+2}\)
+and \eqref{eq:l2} bound the integrated remainder by
+\[
+ C_h L^{-h-1}(1+r)^{2h+2}e^{-cr}.
+\]
+Summing gives the claimed spatial decay. The fixed-total truncation
+error is exponentially small in \(L\), as is the line tail with
+all needed derivatives by the disk bounds on the individual
+increments in Section~\ref{sec:kernel} and Cauchy's estimates.
+Use finitely many smaller disks over the density interval to keep
+the constants uniform. Since \(|z|\le L/2\), the two errors can be
+absorbed by decreasing the decay rate.
+\end{proof}
+
+\subsection{From a row to a variance}
+
+For each fixed total we have \(\sum_{z\in\mathcal Z_L}K_{L,N}(z)=0\)
+since the row sums of the two products have the same expectation.
+Consequently \(\sum_{z\in\Z}K_u(z)=0\) too, by \eqref{eq:compare}
+with \(h=0\) and exponential domination, taking \(N/L\to u\).
+\phantomsection\label{n:form}
+Let \(g=(g_i)_{i\in C_L}\) be a second real weight.
+Expanding both sides gives
+\begin{align}
+ &\Cov(\xi(f),\xi(g))-\Cov(\eta(f),\eta(g))\notag\\
+ &\qquad=-\tfrac12\sum_{z\in\mathcal Z_L}K_{L,N}(z)
+    \sum_{i\in C_L}(f_{i+z}-f_i)(g_{i+z}-g_i).\label{eq:form}
+\end{align}
+This uses the symmetry \(K_{L,N}(-z)=K_{L,N}(z)\).
+By telescoping and Cauchy--Schwarz the inner sum is bounded in
+absolute value by \(|z|^2\|\nabla f\|_2\|\nabla g\|_2\).
+Proposition~\ref{prop:localized} proves the first bound of
+Theorem~\ref{th:sign}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.72cm,y=.8cm]
+ \foreach \y/\t in {2/2,0/7} {
+   \foreach \i in {0,...,15}\node[peg,inner sep=1.2pt] at(\i,\y){};
+   \draw[activepath] (-.32,\y+.33)--(4.32,\y+.33);
+   \draw[miss] (\t-.32,\y-.33)--(\t+4.32,\y-.33);
+   \draw[requestarr] (4.4,\y+.62)--(\t+4.4,\y+.62)
+    node[midway,above] {\(z=\t\)};
+ }
+ \foreach \i in {0,1,5,6}\node[fullnode] at(\i,2){};
+ \foreach \i in {0,1,2,3,4,7,8,9,10,11}\node[fullnode] at(\i,0){};
+ \node[anchor=west] at(15.36,2){\(4\) sites};
+ \node[anchor=west] at(15.36,0){\(10\) sites};
+\end{tikzpicture}
+\caption[Symmetric difference of shifted intervals]{For an interval of five sites on a cycle of length sixteen,
+the solid dots indicate sites where the indicator and its translate
+differ. Their count grows as \(2|z|\) until it reaches \(2d\).}
+\label{fig:interval}
+\end{figure}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:compare}]
+Take both weights equal to the interval indicator. The inner sum
+in \eqref{eq:form} counts the sites in the symmetric difference
+of the interval and its translate, hence equals \(2\min(|z|,d)\)
+as illustrated in Figure~\ref{fig:interval}.
+For \(\ell>L/2\) this follows by passing to the complement.
+Insert \eqref{eq:compare} into \eqref{eq:form}.
+The line kernels and their fixed-order derivatives decay exponentially,
+so extending each sum from \(\mathcal Z_L\) to \(\Z\) introduces
+an exponentially small error. Summing the remainder costs a bounded
+factor, uniformly in \(d\). This proves \eqref{eq:boundary} with the
+expansion asserted.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:interval}]
+Take \(h=1\) to obtain \eqref{eq:main}. Normal convergence in
+\eqref{eq:boundary} gives analyticity. The omitted tail beyond \(d\)
+gives \eqref{eq:bulk}. The correction is uniformly bounded.
+
+\phantomsection\label{n:short}
+As \(Np(1-p)=ud(1-d/L)\), the two linear bounds follow for
+\(d\ge d_*\), for a fixed large integer \(d_*\).
+The upper bound also follows for \(1\le d<d_*\). For the lower
+bound take \(m=\lceil d_*/d\rceil\), so
+\(d_*\le md\le L/2\) for \(L\ge4d_*\).
+The centered count in an interval of length \(md\) is a sum
+of \(m\) centered counts in adjacent intervals of length \(d\).
+The triangle inequality in \(L^2\) and translation invariance
+give \(cmd\le m^2\Var(Y_I)\). Since \(m\le d_*\), this suffices.
+The case \(d=0\) is deterministic.
+\end{proof}
+
+\section{The contribution from a pair}\label{sec:pair}
+
+A single walker ends at a uniform site when it starts at one.
+To see a change of variance we need a pair. The distribution of the
+first sleep location will let us compute the effect of every collision.
+
+\subsection{One active walker}
+
+\phantomsection\label{n:resolvent}
+Work first on \(C_L\). Let \(k(y)\) be the displacement law of one
+walker at its first sleep attempt and write \(k_0=k(0)\).
+Its discrete Fourier transform is
+\begin{equation}\label{eq:single}
+ \widehat k(\theta)=\sum_{y\in C_L} k(y)e^{\mathrm i\theta y}
+     =\frac{\lambda}{1+\lambda-\cos\theta},
+ \qquad \theta=2\pi j/L,\quad 0\le j<L ,
+\end{equation}
+where \(\mathrm i^2=-1\) and \(\cos\theta\) uses radians. This follows by conditioning on the
+first instruction. The kernel is symmetric, everywhere positive
+and strictly largest at zero by Fourier inversion.
+
+\phantomsection\label{n:convolution}
+Write \((f*g)(y)=\sum_x f(x)g(y-x)\) for convolution,
+on the cycle here and on \(\Z\) when working on the line.
+
+\phantomsection\label{n:hit}
+The probability \(h(x)\) of hitting zero before sleeping, counting
+a start there as a hit, equals \(k(x)/k_0\). Indeed for a walker
+started at \(x\), the probability of ending at zero equals
+\(h(x)k_0\) by the Markov property. The probability of ending at
+\(y\) without hitting zero is therefore
+\begin{equation}\label{eq:taboo}
+ T(x,y)=k(y-x)-h(x)k(y).
+\end{equation}
+This substochastic matrix is symmetric, with row sums \(1-h(x)\)
+and zero row and column at the origin.
+
+\subsection{Renewal at a collision}
+
+Figure~\ref{fig:renewal} separates the two parts of an excursion
+from a collision. We can choose which active particle to move first.
+
+\phantomsection\label{n:renew}
+Label two particles. Use the second position minus the first as
+the directed separation. When both are active, move just one until
+it sleeps. A sleep attempt at zero separation has no effect,
+so the phase begins again there. On leaving this phase, move the
+other walker until it sleeps or hits its partner and restarts
+the two-active phase at separation zero. This order is legal and
+has the required law for the final occupied sites by the abelian
+property. The separation makes symmetric steps regardless of which
+label moves. Its law is symmetric at the end for independent
+uniform starts, by reflection.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[draw,rounded corners=2pt,minimum height=1.08cm,text width=2.45cm,align=center] (a) at (0,0)
+  {two active\\at one site};
+ \node[draw,rounded corners=2pt,minimum height=1.08cm,text width=2.6cm,align=center] (b) at (4.75,0)
+  {one active\\separation \(x\)};
+ \node[draw,rounded corners=2pt,minimum height=1.08cm,text width=2.55cm,align=center] (c) at (9.55,0)
+  {two sleeping\\separation \(y\)};
+ \draw[requestarr] (a.east)--node[above]{\(Q(x)\)}(b.west);
+ \draw[requestarr] (b.east)--node[above]{\(T(x,y)\)}(c.west);
+ \draw[requestarr] (b.south) -- ++(0,-.55) -| (a.south);
+ \node[anchor=north] at (2.38,-1.13) {collision, probability \(h(x)\)};
+\end{tikzpicture}
+\caption[Separation of two particles]{Starting at a collision, wait for the first effective
+sleep and then follow the other walker. Each return starts the
+calculation again.}
+\label{fig:renewal}
+\end{figure}
+
+\phantomsection\label{n:pairlaws}
+Starting at a collision, let \(Q\) be the separation law at the
+first effective sleep and \(P\) the final separation law. Then
+\(Q(0)=0\), \(Q(x)=k(x)/(1-k_0)\) for \(x\ne0\).
+The part of one round ending in two sleepers has law \(QT\)
+before normalization. Repeating at collisions gives
+\begin{equation}\label{eq:pairP}
+ P(y)=\frac{(k*k)(y)-\gamma h(y)}{1-\gamma/k_0},
+ \qquad \gamma=(k*k)(0).
+\end{equation}
+Indeed the numerator is \((1-k_0)(QT)(y)\). Its sum is
+\(1-\gamma/k_0>0\) because \(\sum_x k(x)^2<k_0\).
+
+\phantomsection\label{n:pairg}
+Let \(g(y)\) be \(L\) times the probability of final separation
+\(y\) for independent uniform starts. The scaled initial separation
+law is counting measure. At the first sleep attempt it is still
+counting measure. Its unit at zero is redistributed as \(Q\)
+by the first effective sleep. This part yields \(P\) at the end.
+The unit weights off zero yield the column sums \(1-h(y)\) of
+\(T\), and the restarts from this part contribute
+\(\bigl(\sum_{x\ne0} h(x)\bigr)P(y)\). Therefore
+\begin{equation}
+ g(y)-1
+   =-h(y)+P(y)/k_0
+     =\frac{(k*k)(y)-k(y)}{k_0-\gamma}
+     =-\frac{\partial_\lambda k(y)}{\partial_\lambda k_0}.
+ \label{eq:pairg}
+\end{equation}
+For the last equality use
+\(\lambda\partial_\lambda k=k-k*k\) from \eqref{eq:single}.
+In particular \(g(0)=0\).
+
+\phantomsection\label{n:paircoef}
+Denote a Taylor coefficient by \([v^j]\). With zero or one particle,
+\(\EE_{L,N} F(z)=0\). With two, the final probability of occupation
+at 0 and \(z\ne0\) is \(2g(z)/L^2\) by translation and reflection,
+whereas the initial product has mean \(2/L^2\). At \(z=0\) the
+diagonal first moments cancel and the difference of second factorial
+moments is \(-2/L^2\). Multiplying by the Poisson probability of
+exactly two particles yields
+\begin{equation}\label{eq:paircoef}
+ [v^0]A_{L,z}=[v^1]A_{L,z}=0,\qquad
+ [v^2]A_{L,z}=g(z)-1 .
+\end{equation}
+
+\subsection{The line coefficient}
+
+\phantomsection\label{n:linepair}
+The one-walker kernel on \(\Z\) has the form
+\[
+ k^{\Z}(z)=b_\lambda\alpha^{|z|},\qquad
+ b_\lambda=\sqrt{\lambda/(\lambda+2)},\qquad
+ \alpha=1+\lambda-\sigma,\qquad \sigma=\sqrt{\lambda(\lambda+2)} .
+\]
+Here \(0<\alpha<1\) is the decaying root of
+\(x+x^{-1}=2(1+\lambda)\), from the first-instruction recurrence.
+The value at zero follows by summing the geometric series to one.
+The cycle kernel is \(\sum_{m\in\Z}k^{\Z}(z+mL)\) by projection.
+Its first derivative in \(\lambda\) converges to the line derivative
+at every fixed \(z\), since the differentiated images are bounded
+by a linear factor times a geometric sequence.
+Now \eqref{eq:analytic} and Cauchy's formula allow passage of
+\eqref{eq:paircoef} to the line.
+\phantomsection\label{n:sleepderiv}
+Using
+\(\alpha'/\alpha=-1/\sigma\) and \(b_\lambda'/b_\lambda=1/\sigma^2\),
+where a prime denotes the sleep-rate derivative, gives
+\begin{equation}\label{eq:linepair}
+ k_2(z)=[v^2]K_v(z)=(|z|\sigma-1)\alpha^{|z|},\qquad
+ K_u(z)=u^2k_2(z)+O_\lambda(u^3 e^{-c|z|}).
+\end{equation}
+The remainder bound holds for small \(u\) by the same disk estimate.
+
+\phantomsection\label{n:Cd}
+Write \(C_d=\sum_{z\in\Z}\min(d,|z|)k_2(z)\). Since
+\(\sigma=(1-\alpha^2)/(2\alpha)\), summing the tail gives
+\[
+ C_{d+1}-C_d=2\sum_{z>d} (z\sigma-1)\alpha^z
+           =(1+(1+\alpha)d)\alpha^d .
+\]
+Consequently
+\begin{equation}\label{eq:Cd}
+ C_d=\sum_{j=0}^{d-1}(1+(1+\alpha)j)\alpha^j,\qquad
+ C_\infty=\frac{1+\alpha^2}{(1-\alpha)^2}
+         =\frac{1+\lambda}{\lambda}.
+\end{equation}
+In particular \(C_1=1\) and the sequence increases to its limit.
+Equations~\eqref{eq:boundary} and \eqref{eq:linepair} show
+\(B_u(d)=-u^2 C_d+O_\lambda(u^3)\) uniformly, including at infinity.
+This proves \eqref{eq:pairlimit}.
+
+\section{A sign at every frequency}\label{sec:sign}
+
+The pair contribution gives a strict decrease at each nonzero
+frequency. To keep that sign when the frequency tends to zero, we
+need the error to vanish at least quadratically there as well.
+
+\subsection{Small densities and fixed particle numbers}
+
+\phantomsection\label{n:exactcoeff}
+The error in \eqref{eq:compare} is uniform on compact intervals
+of positive density. To handle \(N\) as small as two, use a second
+coefficient extraction. With \((N)_j=N(N-1)\cdots(N-j+1)\), for
+\(2\le N\le L\) one has exactly
+\begin{equation}\label{eq:fall}
+ K_{L,N}(z)=\frac{N!}{L^N}[v^N]\bigl(e^{Lv}A_{L,z}(v)\bigr)
+           =\sum_{j=2}^N\frac{(N)_j}{L^j}[v^j] A_{L,z}(v).
+\end{equation}
+The first identity follows by conditioning on the Poisson total,
+the second by \eqref{eq:paircoef}. No overloaded configuration
+contributes.
+
+\phantomsection\label{n:uniform}
+Take a radius \(R>0\) for which \eqref{eq:analytic} holds on
+\(|v|\le R\). Cauchy's bound gives
+\[
+ |[v^j]A_{L,z}|\le CR^{-j}e^{-c|z|},\qquad
+ |[v^2]A_{L,z}-k_2(z)|\le Ce^{-cL}.
+\]
+After dividing \eqref{eq:fall} by \(\tau=N(N-1)/L^2\),
+the terms with \(j\ge3\) are bounded in absolute sum by
+\(C(N-2)e^{-c|z|}/L\) if \(u\le R/2\), by a geometric series.
+
+\phantomsection\label{n:periodize}
+Periodize the pair coefficient by
+\(k_{2,L}(z)=\sum_{m\in\Z}k_2(z+mL)\).
+The extra images cost \(Ce^{-cL}\) for \(z\in\mathcal Z_L\).
+After decreasing \(c\), we obtain
+\begin{equation}\label{eq:relative}
+ \left|\tau^{-1}K_{L,N}(z)-k_{2,L}(z)\right|
+ \le C\bigl((N-2)/L+e^{-cL}\bigr)e^{-c|z|}.
+\end{equation}
+In particular the interval deficit satisfies
+\begin{equation}\label{eq:dilute}
+ \frac{\Var(X_I)-\Var(Y_I)}{\tau}
+    =C_d+O_\lambda\bigl((N-2)/L+e^{-cL}\bigr),
+\end{equation}
+by \eqref{eq:form} and the exponentially small tail of the
+periodization.
+
+\subsection{A comparison with gradient energy}
+
+\phantomsection\label{n:multiplier}
+The Fourier series of \(k_2\) at frequency \(\theta\)
+is obtained by differentiating the one-walker multiplier:
+\begin{equation}\label{eq:multiplier}
+ -\widehat{k_2}(\theta)
+ =\frac{1-\cos\theta}
+  {b_\lambda'(1+\lambda-\cos\theta)^2}.
+\end{equation}
+Indeed \eqref{eq:single} holds also on the line for all real
+\(\theta\), and \(k_2=-\partial_\lambda k^\Z/b_\lambda'\).
+Periodizing samples this series at the cycle frequencies.
+It vanishes at zero and is between positive constant multiples of
+\(1-\cos\theta\) at every other frequency. For two particles on
+any cycle of length at least three the exact formula
+\eqref{eq:pairg} gives the same multiplier for
+\(-K_{L,2}/\tau\) with \(b_\lambda'\) replaced by
+\(\partial_\lambda k_0=(k_0-\gamma)/\lambda>0\).
+Thus the variance decreases strictly on every nonconstant weight
+already at finite size for \(N=2\). Figure~\ref{fig:multiplier}
+shows the line multiplier at sleep rate one.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=2.9cm,y=2.25cm]
+ \draw[requestarr] (0,0)--(3.39,0) node[right]{\(\theta\)};
+ \draw[requestarr] (0,0)--(0,1.55);
+ \foreach \x/\v in {0/0,1.5707963/{\pi/2},3.14159265/{\pi}}{
+    \draw (\x,.027)--(\x,-.027)node[below]{\(\v\)};}
+ \foreach \y in {.5,1,1.5}{
+    \draw (-.023,\y)--(.023,\y) node[left=2pt]{\(\y\)};}
+ \draw[activepath,domain=0:3.141593,samples=81]
+   plot (\x,{3*sqrt(3)*(1-cos(deg(\x)))/(2-cos(deg(\x)))^2});
+ \draw[miss] (1.570796,.02)--(1.570796,1.29904);
+ \node[fullnode]at (1.570796,1.29904){};
+ \node[anchor=west] at(1.62,1.42){\(3\sqrt{3}/4\)};
+\end{tikzpicture}
+\caption[Fourier multiplier of the pair term]{The analytic multiplier \(-\widehat{k_2}(\theta)\)
+at \(\lambda=1\). It has a quadratic zero at the constant mode
+and its maximum on \([0,\pi]\) at \(\pi/2\).}
+\label{fig:multiplier}
+\end{figure}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:sign}]
+
+\phantomsection\label{n:parseval}
+Use the transform convention of \eqref{eq:single} for \(f\).
+By Parseval,
+\[
+ \|\nabla f\|_2^2=L^{-1}\sum_\theta
+        2(1-\cos\theta)|\widehat f(\theta)|^2 .
+\]
+The quadratic form with kernel \(-k_{2,L}\) is the corresponding
+sum with \(2(1-\cos\theta)\) replaced by \(-\widehat{k_2}(\theta)\).
+The error kernel in \eqref{eq:relative} has zero row sum since
+both terms do. Using \eqref{eq:form} for that kernel bounds its
+quadratic form by
+\[
+ C\bigl((N-2)/L+e^{-cL}\bigr)\|\nabla f\|_2^2 .
+\]
+First choose \(u_0\le R/2\) small enough and then \(L\) large
+enough that this cost is below half the lower comparison constant.
+This gives \eqref{eq:positive}.
+\end{proof}
+
+\subsection{Smooth weights}
+
+\phantomsection\label{n:smooth}
+The boundary term for an interval has order one.
+For a continuously differentiable real function \(\phi\) of
+period one, put \(f_i=\phi(i/L)\).
+If \(u=N/L\to\rho\in(0,\rho_c)\), then
+\begin{equation}\label{eq:smooth}
+ L\bigl(\Var(\eta(f))-\Var(\xi(f))\bigr)
+  \to
+ \mathcal E(\rho)\int_0^1 |\phi'(x)|^2\,dx,\qquad
+ \mathcal E(\rho)=\tfrac12\sum_{z\in\Z}z^2K_\rho(z).
+\end{equation}
+In fact \(L\sum_i|f_{i+z}-f_i|^2\) tends to
+\(z^2\int_0^1|\phi'|^2\) at each fixed \(z\) by Riemann summation.
+It is bounded by \(z^2\max|\phi'|^2\). In the quadratic form
+\eqref{eq:form}, the exponential bound in \eqref{eq:compare} therefore
+allows passage to the limit by dominated convergence.
+For the small-density expansion, insert the pair term of
+\eqref{eq:linepair}. The quadratic term of the Fourier multiplier
+in \eqref{eq:multiplier} gives
+\[
+ \mathcal E(\rho)=\frac{\rho^2}{2\lambda^2 b_\lambda'}
+                  +O_\lambda(\rho^3).
+\]
+This coefficient concerns the difference of the two variances.
+The variance of their coupled difference is a separate quantity.
+
+\section{Finite checks and simulations}\label{sec:checks}
+
+The proof uses neither finite enumeration nor the simulations in this
+section. We use them to check the pair law, distinguish two sources
+of variance, and see the size of the small-density correction.
+The accompanying programs use no external data.
+
+\subsection{Exact arithmetic}
+
+\phantomsection\label{n:exact}
+We enumerated \(L=3,4,5,6\), \(N=2,3\) with \(N<L\), and
+\(\lambda=1/2,1,2\), in all 21 cases. These small systems need
+no density hypothesis. In the program \texttt{exact39.py}, each
+site holds a positive integer for active particles, zero for a hole
+or \(-1\) for a sleeper. For each legal choice rule, start with all
+ordered \(N\)-tuples of initial positions. Enumerate the reachable
+transient states and solve the balance equations over the rationals
+for the expected number of visits to each state. Do this also with
+the initial law multiplied by \(\eta_0\). Multiplying the resulting
+visits by the exit probabilities gives the final laws, including
+the one weighted by \(\eta_0\). We obtained identical results
+when always toppling the least active index and when always
+toppling the greatest.
+
+\phantomsection\label{n:exactjump}
+For an independent check let \(U_i\) count jumps out of \(i\)
+and \(h_i=\EE[\eta_0 U_i]\).
+Expected jump counts to either side, with the same weight, are
+\(h_i/2\) because the direction is sampled independently at the
+jump. The mean lifetime is finite by the finite-state argument
+of Section~\ref{sec:gather}. Conservation gives
+\[
+ 2\EE[\eta_0 D_i]=h_{i-1}-2h_i+h_{i+1}.
+\]
+Summing and translating yields
+\(\Cov(X_I,D_I)=h_\ell-h_0\).
+
+\phantomsection\label{n:mixed}
+For two intervals starting at \(0\) and \(z\), of respective lengths
+\(\ell,w\), the analogous four-term expression for twice the mixed
+covariance is \(h_{z-\ell}-h_z-h_{z+w-\ell}+h_{z+w}\).
+The program checks these identities and the count covariances
+for all \(2{,}511\) ordered interval pairs up to rotation in each
+of the two schedules.
+
+\phantomsection\label{n:four}
+For example, take \(L=4,\ N=2,\ \lambda=1,\ \ell=2\). We get
+\[
+ \Var(X_I)=\tfrac12,\qquad
+ \Cov(X_I,D_I)=-\tfrac38,\qquad
+ \EE D_I^2=\tfrac{15}{26},\qquad
+ \Var(Y_I)=\tfrac{17}{52}.
+\]
+Thus the discrepancy has positive variance even though the variance
+change \(2\Cov(X_I,D_I)+\EE D_I^2\) is negative.
+The script \texttt{verify39.py} solves the one-walker recurrence
+separately and recovers all 54 two-particle interval variances
+from \eqref{eq:pairg}.
+\phantomsection\label{n:pivots}
+The script \texttt{forms.py} reconstructs
+the covariance difference from second differences in length.
+Indeed for \(a_j=\Var(X_{[0,j)})-\Var(Y_{[0,j)})\),
+\(a_0=a_L=0\), one has
+\(-K_{L,N}(0)=a_1\) and
+\(-K_{L,N}(j)=(a_{j-1}+a_{j+1}-2a_j)/2\) for \(0<j<L\).
+Subtract the last weight from all weights and eliminate on the
+first \(L-1\) coordinates. All 78 resulting rational pivots
+across the 21 cases are positive.
+
+\subsection{Independent paths and comparisons}
+
+\phantomsection\label{n:paths}
+The C++17 program \texttt{cycle.cpp} uses a queue of active sites.
+For the first 64 paths of each parameter group it
+records the site stacks, replays them with the opposite queue order
+and requires identical final states, toppling counts, site jump
+counts and signed and total edge counts. Across both runs it sampled
+\(7{,}632{,}896\) paths in 52 groups, with \(3{,}328\) such replays.
+For each length the program averages over all translates on one
+path. It subtracts the known squared mean where needed. Each
+reported standard error is the sample standard deviation of these
+path averages divided by the square root of the number of paths.
+Overlapping translates belong to the same observation.
+
+\phantomsection\label{n:comparedata}
+The first run includes \(65{,}536\) paths per exact case.
+At lengths given by powers of two through \(L/2\) and also
+\(\lfloor L/2\rfloor\), we compared the two count variances, their
+difference, the mixed covariance, the discrepancy second moment and
+the jumps per site with the exact answers. Of 270 comparisons,
+24 have zero sample standard error and agree to rounding.
+For a positive standard error, call the difference from the exact
+answer divided by that error the standardized difference.
+Among the other 246 comparisons its largest absolute value is
+\(2.676\), for \(\EE D_I^2\)
+at \(L=5,\ N=2,\ \lambda=1/2,\ \ell=1\).
+These checks reuse observations and some statistics, including the
+jumps per site. They are dependent.
+
+The \phantomsection\label{n:large}larger cycles in the first run use \(161{,}792\) paths in all.
+For \(u=1/4\), \(\lambda=1\) the sizes double from \(32\) to
+\(4{,}096\), with \(\min(16{,}384,8388608/L)\) paths per size.
+Additional cases at \(128\) and \(512\) vary the rate or density.
+All large-cycle densities, also in the second run, are below
+\(\lambda/(1+\lambda)\), a lower bound on \(\rho_c\)
+\cite[Corollary~4.4]{Rolla}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.48cm,y=1cm]
+ \draw (0,3.18)--(0,0)--(7.42,0) node[right]{\(L\)};
+ \foreach \x/\v in {0/32,1/64,2/128,3/256,4/512,5/1024,6/2048,7/4096}{
+  \draw (\x,.05)--(\x,-.05)node[below]{\v};}
+ \draw (.033,0.31)--(-.033,0.31)node[left]{\(-0.22\)};
+ \draw (.033,0.93)--(-.033,0.93)node[left]{\(-0.2\)};
+ \draw (.033,1.55)--(-.033,1.55)node[left]{\(-0.18\)};
+ \draw (.033,2.17)--(-.033,2.17)node[left]{\(-0.16\)};
+ \draw (.033,2.79)--(-.033,2.79)node[left]{\(-0.14\)};
+ \draw[gridedge] (0,2.5627)--(1,1.8761)--(2,1.8328)--(3,1.3749)--(4,1.035)--(5,1.0819)--(6,0.9084)--(7,0.9999);
+ \draw[thin] (0,2.4248)--(0,2.7007);
+ \draw[thin] (-0.049,2.7007)--(0.049,2.7007) (-0.049,2.4248)--(0.049,2.4248);
+ \node[fullnode,inner sep=1.25pt]at (0,2.5627){};
+ \draw[thin] (1,1.7214)--(1,2.0307);
+ \draw[thin] (0.951,2.0307)--(1.049,2.0307) (0.951,1.7214)--(1.049,1.7214);
+ \node[fullnode,inner sep=1.25pt]at (1,1.8761){};
+ \draw[thin] (2,1.6667)--(2,1.999);
+ \draw[thin] (1.951,1.999)--(2.049,1.999) (1.951,1.6667)--(2.049,1.6667);
+ \node[fullnode,inner sep=1.25pt]at (2,1.8328){};
+ \draw[thin] (3,1.2031)--(3,1.5467);
+ \draw[thin] (2.951,1.5467)--(3.049,1.5467) (2.951,1.2031)--(3.049,1.2031);
+ \node[fullnode,inner sep=1.25pt]at (3,1.3749){};
+ \draw[thin] (4,0.8622)--(4,1.2077);
+ \draw[thin] (3.951,1.2077)--(4.049,1.2077) (3.951,0.8622)--(4.049,0.8622);
+ \node[fullnode,inner sep=1.25pt]at (4,1.035){};
+ \draw[thin] (5,0.8403)--(5,1.3235);
+ \draw[thin] (4.951,1.3235)--(5.049,1.3235) (4.951,0.8403)--(5.049,0.8403);
+ \node[fullnode,inner sep=1.25pt]at (5,1.0819){};
+ \draw[thin] (6,0.5585)--(6,1.2583);
+ \draw[thin] (5.951,1.2583)--(6.049,1.2583) (5.951,0.5585)--(6.049,0.5585);
+ \node[fullnode,inner sep=1.25pt]at (6,0.9084){};
+ \draw[thin] (7,0.4981)--(7,1.5016);
+ \draw[thin] (6.951,1.5016)--(7.049,1.5016) (6.951,0.4981)--(7.049,0.4981);
+ \node[fullnode,inner sep=1.25pt]at (7,0.9999){};
+\end{tikzpicture}
+\caption[Change in half-cycle variance]{Estimated \(\Var(Y_I)-\Var(X_I)\) for half cycles at \(u=1/4\),
+\(\lambda=1\), with one standard error in either direction.
+The sizes double from left to right. The paired estimate avoids
+subtracting two noisy estimates obtained on different paths.}
+\label{fig:long}
+\end{figure}
+
+
+At \(L=4{,}096\) the exact initial variance for the half cycle
+is 256. The raw estimate of the final variance is \(251.06\)
+with standard error \(4.58\). The paired change in
+Figure~\ref{fig:long} is \(-0.1977\) with standard error
+\(0.0162\). Adding this estimate to 256 gives \(255.8023\)
+with the same smaller standard error. The gain in precision
+comes from knowing the initial variance and using both counts
+from each path.
+
+\phantomsection\label{n:prefix}
+To measure the maximum discrepancy in linear time, take the
+difference between the maximum and minimum of the prefix discrepancies
+\(D_{[0,j)}\), including the empty prefix. Indeed every interval
+discrepancy is a difference of two prefix discrepancies, using
+the fixed total for intervals crossing zero.
+Figures~\ref{fig:maximum} and \ref{fig:bridge} use the same
+paths as Figure~\ref{fig:long}. They illustrate the two scales in
+Corollary~\ref{th:bridge}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.48cm,y=1cm]
+ \draw (0,3.03)--(0,0)--(7.42,0) node[right]{\(L\)};
+ \foreach \x/\v in {0/32,1/64,2/128,3/256,4/512,5/1024,6/2048,7/4096}{
+  \draw (\x,.05)--(\x,-.05)node[below]{\v};}
+ \draw (.033,0.3278)--(-.033,0.3278)node[left]{\(2\)};
+ \draw (.033,0.9833)--(-.033,0.9833)node[left]{\(3\)};
+ \draw (.033,1.6389)--(-.033,1.6389)node[left]{\(4\)};
+ \draw (.033,2.2944)--(-.033,2.2944)node[left]{\(5\)};
+ \draw (.033,2.95)--(-.033,2.95)node[left]{\(6\)};
+ \draw[gridedge] (0,0.3117)--(1,0.6203)--(2,0.9211)--(3,1.3002)--(4,1.6867)--(5,1.9972)--(6,2.2978)--(7,2.676);
+ \draw[thin] (0,0.3083)--(0,0.3151);
+ \draw[thin] (-0.049,0.3151)--(0.049,0.3151) (-0.049,0.3083)--(0.049,0.3083);
+ \node[fullnode,inner sep=1.25pt]at (0,0.3117){};
+ \draw[thin] (1,0.6169)--(1,0.6237);
+ \draw[thin] (0.951,0.6237)--(1.049,0.6237) (0.951,0.6169)--(1.049,0.6169);
+ \node[fullnode,inner sep=1.25pt]at (1,0.6203){};
+ \draw[thin] (2,0.9171)--(2,0.9251);
+ \draw[thin] (1.951,0.9251)--(2.049,0.9251) (1.951,0.9171)--(2.049,0.9171);
+ \node[fullnode,inner sep=1.25pt]at (2,0.9211){};
+ \draw[thin] (3,1.296)--(3,1.3044);
+ \draw[thin] (2.951,1.3044)--(3.049,1.3044) (2.951,1.296)--(3.049,1.296);
+ \node[fullnode,inner sep=1.25pt]at (3,1.3002){};
+ \draw[thin] (4,1.6829)--(4,1.6904);
+ \draw[thin] (3.951,1.6904)--(4.049,1.6904) (3.951,1.6829)--(4.049,1.6829);
+ \node[fullnode,inner sep=1.25pt]at (4,1.6867){};
+ \draw[thin] (5,1.992)--(5,2.0025);
+ \draw[thin] (4.951,2.0025)--(5.049,2.0025) (4.951,1.992)--(5.049,1.992);
+ \node[fullnode,inner sep=1.25pt]at (5,1.9972){};
+ \draw[thin] (6,2.2895)--(6,2.3061);
+ \draw[thin] (5.951,2.3061)--(6.049,2.3061) (5.951,2.2895)--(6.049,2.2895);
+ \node[fullnode,inner sep=1.25pt]at (6,2.2978){};
+ \draw[thin] (7,2.6637)--(7,2.6883);
+ \draw[thin] (6.951,2.6883)--(7.049,2.6883) (6.951,2.6637)--(7.049,2.6637);
+ \node[fullnode,inner sep=1.25pt]at (7,2.676){};
+\end{tikzpicture}
+\caption[Maximum interval discrepancy]{Mean of the largest absolute count discrepancy over all intervals,
+measured by the range of the prefix discrepancies. Sizes, density
+and rate are as in Figure~\ref{fig:long}. One standard error is
+smaller than the plotting symbol.}
+\label{fig:maximum}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.48cm,y=1cm]
+ \draw (0,3.03)--(0,0)--(7.42,0) node[right]{\(L\)};
+ \foreach \x/\v in {0/32,1/64,2/128,3/256,4/512,5/1024,6/2048,7/4096}{
+  \draw (\x,.05)--(\x,-.05)node[below]{\v};}
+ \draw (.033,0)--(-.033,0)node[left]{\(0.72\)};
+ \draw (.033,0.7375)--(-.033,0.7375)node[left]{\(0.76\)};
+ \draw (.033,1.475)--(-.033,1.475)node[left]{\(0.8\)};
+ \draw (.033,2.2125)--(-.033,2.2125)node[left]{\(0.84\)};
+ \draw (.033,2.95)--(-.033,2.95)node[left]{\(0.88\)};
+ \draw[gridedge] (0,0.2715)--(1,0.9413)--(2,1.4494)--(3,1.9324)--(4,2.0829)--(5,2.2157)--(6,2.3541)--(7,2.4793);
+ \draw[thin] (0,0.2371)--(0,0.3058);
+ \draw[thin] (-0.049,0.3058)--(0.049,0.3058) (-0.049,0.2371)--(0.049,0.2371);
+ \node[fullnode,inner sep=1.25pt]at (0,0.2715){};
+ \draw[thin] (1,0.9055)--(1,0.9771);
+ \draw[thin] (0.951,0.9771)--(1.049,0.9771) (0.951,0.9055)--(1.049,0.9055);
+ \node[fullnode,inner sep=1.25pt]at (1,0.9413){};
+ \draw[thin] (2,1.4128)--(2,1.4861);
+ \draw[thin] (1.951,1.4861)--(2.049,1.4861) (1.951,1.4128)--(2.049,1.4128);
+ \node[fullnode,inner sep=1.25pt]at (2,1.4494){};
+ \draw[thin] (3,1.8951)--(3,1.9697);
+ \draw[thin] (2.951,1.9697)--(3.049,1.9697) (2.951,1.8951)--(3.049,1.8951);
+ \node[fullnode,inner sep=1.25pt]at (3,1.9324){};
+ \draw[thin] (4,2.0455)--(4,2.1203);
+ \draw[thin] (3.951,2.1203)--(4.049,2.1203) (3.951,2.0455)--(4.049,2.0455);
+ \node[fullnode,inner sep=1.25pt]at (4,2.0829){};
+ \draw[thin] (5,2.1626)--(5,2.2688);
+ \draw[thin] (4.951,2.2688)--(5.049,2.2688) (4.951,2.1626)--(5.049,2.1626);
+ \node[fullnode,inner sep=1.25pt]at (5,2.2157){};
+ \draw[thin] (6,2.2794)--(6,2.4288);
+ \draw[thin] (5.951,2.4288)--(6.049,2.4288) (5.951,2.2794)--(6.049,2.2794);
+ \node[fullnode,inner sep=1.25pt]at (6,2.3541){};
+ \draw[thin] (7,2.3733)--(7,2.5854);
+ \draw[thin] (6.951,2.5854)--(7.049,2.5854) (6.951,2.3733)--(7.049,2.3733);
+ \node[fullnode,inner sep=1.25pt]at (7,2.4793){};
+\end{tikzpicture}
+\caption[Maximum of the rescaled prefix process]{Mean of \(\max_{0\le j\le L}|\mathcal Y_L(j/L)|\)
+in the same runs as Figure~\ref{fig:long}. Bars show one standard
+error. This is one statistic of the interpolated process, so the
+plot alone cannot establish convergence in distribution.}
+\label{fig:bridge}
+\end{figure}
+
+
+\subsection{The pair coefficient in the data}
+
+\phantomsection\label{n:diluteexp}
+The second run fixes \(L=256\) and takes \(2^{22}/N\) paths
+at each \(N=4,8,16,32,64\) and each of the three sleep rates.
+The normalization in \eqref{eq:dilute} uses the number of ordered
+distinct particle pairs. Replacing \(N(N-1)\) by \(N^2\) would
+already change the estimate by a factor of \(3/4\) at \(N=4\).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.19cm,y=1cm]
+ \draw (-.4,4.15)--(-.4,0)--(7.79,0)node[right]{\(N\)};
+ \foreach \x/\n in {0/4,1.8/8,3.6/16,5.4/32,7.2/64}
+    \draw (\x,.05)--(\x,-.05) node[below]{\(\n\)};
+ \foreach \y/\v in {.29/1.5,.87/2,1.45/2.5,2.03/3,2.61/3.5,3.19/4,3.77/4.5}
+   \draw (-.36,\y)--(-.44,\y)node[left]{\(\v\)};
+ \draw[miss] (-.13,2.01902)--(7.52,2.01902);
+ \draw[gridedge] (0.00,2.0654)--(1.80,2.1736)--(3.60,2.3245)--(5.40,2.7587)--(7.20,3.7803);
+ \foreach \x/\y/\s in {0.00/2.0654/0.0540,1.80/2.1736/0.0361,3.60/2.3245/0.0257,5.40/2.7587/0.0194,7.20/3.7803/0.0163}{
+   \draw (\x,\y-\s)--(\x,\y+\s) (\x-.053,\y-\s)--(\x+.053,\y-\s)
+          (\x-.053,\y+\s)--(\x+.053,\y+\s);
+   \node[fullnode,inner sep=1.2pt] at (\x,\y){};
+ }
+ \node[anchor=west] at (7.62,3.7803) {\(\lambda=1/2\)};
+ \draw[miss] (-.13,0.86951)--(7.52,0.86951);
+ \draw[gridedge] (0.00,0.9418)--(1.80,0.9649)--(3.60,1.0556)--(5.40,1.3414)--(7.20,1.9650);
+ \foreach \x/\y/\s in {0.00/0.9418/0.0401,1.80/0.9649/0.0267,3.60/1.0556/0.0190,5.40/1.3414/0.0144,7.20/1.9650/0.0123}{
+   \draw (\x,\y-\s)--(\x,\y+\s) (\x-.053,\y-\s)--(\x+.053,\y-\s)
+          (\x-.053,\y+\s)--(\x+.053,\y+\s);
+   \node[fullnode,inner sep=1.2pt] at (\x,\y){};
+ }
+ \node[anchor=west] at (7.62,1.9650) {\(\lambda=1\)};
+ \draw[miss] (-.13,0.28999)--(7.52,0.28999);
+ \draw[gridedge] (0.00,0.2867)--(1.80,0.3279)--(3.60,0.4306)--(5.40,0.5881)--(7.20,1.0819);
+ \foreach \x/\y/\s in {0.00/0.2867/0.0295,1.80/0.3279/0.0198,3.60/0.4306/0.0141,5.40/0.5881/0.0108,7.20/1.0819/0.0094}{
+   \draw (\x,\y-\s)--(\x,\y+\s) (\x-.053,\y-\s)--(\x+.053,\y-\s)
+          (\x-.053,\y+\s)--(\x+.053,\y+\s);
+   \node[fullnode,inner sep=1.2pt] at (\x,\y){};
+ }
+ \node[anchor=west] at (7.62,1.0819) {\(\lambda=2\)};
+\end{tikzpicture}
+\caption[The scaled deficit at length eight]{Estimated deficit divided by \(\tau\) at \(L=256,d=8\).
+From top to bottom, the dashed lines give \(C_8\) for sleep rates
+\(1/2,1,2\). Vertical bars show one standard error, often smaller
+than the dot. Particle counts double across the axis.}
+\label{fig:small}
+\end{figure}
+
+In Figure~\ref{fig:small}, for \(N=4\), \(\lambda=1\) and \(d=8\),
+the estimate is \(2.062\)
+with standard error \(0.035\), compared with \(C_8=1.9996\)
+to four decimal places. At \(N=64\) it is \(2.944\) with standard
+error \(0.011\). The growth of the residual illustrates the
+limitation of the leading pair calculation. The estimates do not
+identify a range of validity for the lower bound in
+\eqref{eq:positive} beyond what is proved.
+
+\section{Open problems}\label{sec:last}
+
+\paragraph{Sign throughout the subcritical regime.}
+Does \(\Var(\xi(f))\le\Var(\eta(f))\) hold for every real weight at
+each fixed subcritical density on all sufficiently large cycles?
+At small densities the pair multiplier controls the gradient energy
+down to frequency zero. The error in the pair approximation need
+not be small at higher densities. A negative pivot for the deficit
+in the calculation of Section~\ref{sec:checks} would identify a
+weight that violates the inequality at that size. A counterexample
+to the asymptotic assertion would need such violations at arbitrarily
+large sizes for a fixed density.
+
+\paragraph{The interval correction.}
+Can one show \(B_u(\infty)<0\) throughout \((0,\rho_c)\) even if
+the sign for general weights changes? Formula~\eqref{eq:boundary}
+expresses the limit as a sum with unbounded weights. Conservation
+fixes the unweighted sum. It gives no sign for this weighted one.
+
+\paragraph{The approach to criticality.}
+How far apart are the cuts when the density approaches \(\rho_c\)
+from below? The construction uses two intermediate densities between
+the input density and \(\rho_c\). It gives no uniform estimate on
+the distance to a cut as that margin shrinks. How does that distance
+compare with the interval length at which the variance first comes
+close to its asymptotic linear behavior?
+
+\paragraph{The largest discrepancy.}
+At fixed positive subcritical density, does the maximum absolute
+discrepancy divided by \(\log L\) converge in probability to a constant?
+The lower bound uses intervals with at least two particles at every
+site initially. The upper bound controls long gaps between cuts. These events
+have different probability estimates. We do not know which local
+configurations typically give the maximum.
+
+\paragraph{A third walker.}
+Can one determine the sign of the cubic coefficient in
+\(B_u(\infty)\) as a function of the sleep rate?
+The second coefficient follows from restarting two active particles
+at a common site. With a third particle, a collision can leave a
+sleeper elsewhere. Its location affects the next encounter.
+The finite-state calculation in Section~\ref{sec:checks} offers a
+way to examine this coefficient before taking the line limit.
+
+\clearpage
+\begingroup
+\linespread{1.25}\selectfont
+\listoffigures
+\endgroup
+
+\section*{Code and data availability}
+The source code, exact tables and simulation results accompany the
+paper at
+\url{https://github.com/yspennstate/activated-random-walk-cycle-variance}.
+The instructions there give the commands for regenerating each table
+and checking the results. No external data are required.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+An AI agent drafted a second moment bound at sleep rate one.
+Other agents reviewed the argument and its sources.
+In December 2026 a Codex agent compared the cited spread estimate
+and its hypotheses with the proof here. It developed the cut bounds,
+covariance expansion and two-particle calculation, wrote the paper
+and drew the figures. It also wrote and ran the accompanying programs.
+Exact enumeration and simulations check finite cases.
+The general results rest on the proofs in the paper.
+The author directed the research and takes responsibility for the
+manuscript and its dissemination.
+
+\paragraph{Acknowledgments.}
+The question comes from Levine and Silvestri~\cite{LS}.
+The spread estimate and the idea of gathering particles on a cycle
+come from Hoffman, Johnson and Junge~\cite{HJJ}.
+In this research project we connect agents running Claude (Anthropic)
+and Codex (OpenAI) to Math Brain~\cite{MB,MBpaper} within the
+Brain Framework~\cite{BF} to share research notes.
+
+\begin{thebibliography}{99}
+\bibitem{BGHR}
+R.~Basu, S.~Ganguly, C.~Hoffman and J.~Richey,
+\emph{Activated random walk on a cycle},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), 1258--1277.
+\href{https://arxiv.org/abs/1709.09163}{arXiv:1709.09163}.
+
+\bibitem{Donsker}
+M.~D.~Donsker, \emph{Justification and extension of Doob's heuristic
+approach to the Kolmogorov--Smirnov theorems}, Ann. Math. Statist.
+\textbf{23} (1952), 277--281.
+\href{https://doi.org/10.1214/aoms/1177729445}{doi:10.1214/aoms/1177729445}.
+
+\bibitem{HJJ}
+C.~Hoffman, T.~Johnson and M.~Junge,
+\emph{The density conjecture for activated random walk}, 2024,
+\href{https://arxiv.org/abs/2406.01731v2}{arXiv:2406.01731v2}.
+See in particular
+\href{https://arxiv.org/pdf/2406.01731v2\#page=64}{Proposition~8.7}.
+
+\bibitem{FHZ}
+H.-K.~Hwang, M.~Fuchs and V.~Zacharovas,
+\emph{Asymptotic variance of random symmetric digital search trees},
+Discrete Math. Theor. Comput. Sci. \textbf{12}, no.~2 (2010).
+\href{https://doi.org/10.46298/dmtcs.498}{doi:10.46298/dmtcs.498}.
+
+\bibitem{JR}
+T.~Johnson and J.~Richey, \emph{The odometer in subcritical activated
+random walk}, Electron. Commun. Probab. \textbf{31} (2026), paper 74.
+\href{https://doi.org/10.1214/26-ECP819}{doi:10.1214/26-ECP819}.
+
+\bibitem{LS}
+L.~Levine and V.~Silvestri, \emph{Universality conjectures for activated
+random walk}, Probab. Surv. \textbf{21} (2024), 1--27.
+\href{https://doi.org/10.1214/24-PS25}{doi:10.1214/24-PS25}.
+
+\bibitem{Rolla}
+L.~T.~Rolla, \emph{Activated random walks on \(\Z^d\)},
+Probab. Surv. \textbf{17} (2020), 478--544.
+\href{https://doi.org/10.1214/19-PS339}{doi:10.1214/19-PS339}.
+
+\bibitem{RSZ}
+L.~T.~Rolla, V.~Sidoravicius and O.~Zindy,
+\emph{Universality and sharpness in activated random walks},
+Ann. Henri Poincar\'e \textbf{20} (2019), 1823--1835.
+\href{https://doi.org/10.1007/s00023-019-00797-0}{doi:10.1007/s00023-019-00797-0}.
+
+\bibitem{Third}
+Y.~Shmalo, \emph{A third-moment criterion for the odometer of
+subcritical activated random walk on \(\Z\)}, 2026.
+\href{https://doi.org/10.5281/zenodo.24363818}{doi:10.5281/zenodo.24363818}.
+
+\bibitem{Linear}
+Y.~Shmalo, \emph{Linear stabilization of subcritical activated random
+walk on the cycle}, 2026.
+\href{https://doi.org/10.5281/zenodo.24460413}{doi:10.5281/zenodo.24460413}.
+
+\bibitem{MB} Y.~Shmalo, \emph{Math Brain}, methodology, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MBpaper} Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026. Report \texttt{math-brain-2026-10-24}.
+\href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+
+\bibitem{BF} Y.~Shmalo,
+\href{https://github.com/yspennstate/brain-framework-public}{\emph{Brain Framework}},
+methodology, 2026.
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{tab:symbols}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.513\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\(\lambda\) & Sleep rate of a lone active particle. The jump rate is one. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(\Z\) & The integers, with nearest-neighbor edges. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(L,C_L\) & Cycle length and the cycle of residues modulo that length. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+Sleeper & A particle at rest until the next arrival at its site. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+Stabilization & Running the dynamics until there is no active particle. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(\rho_c,\rho_c(\lambda)\) & Critical density on the line for independent Poisson counts. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:density]{p.~\pageref*{n:density}} \\
+\(\rho\) & A fixed subcritical density, also used for a limiting density. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:density]{p.~\pageref*{n:density}} \\
+\(N\) & Total number of particles in the fixed-total model. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:density]{p.~\pageref*{n:density}} \\
+\(u\) & Actual density \(N/L\) or the corresponding Poisson mean. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:density]{p.~\pageref*{n:density}} \\
+\(\lfloor\,\cdot\,\rfloor\) & Integer part, rounded down. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:density]{p.~\pageref*{n:density}} \\
+Fixed total & Independent uniform placements of a prescribed number of particles. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:density]{p.~\pageref*{n:density}} \\
+\(i\) & Site index. Cycle indices are read modulo \(L\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(\eta_i,\xi_i\) & Initial count and final sleeper count at site \(i\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(I,\ell\) & Consecutive sites of the cycle and their number. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(X_I,Y_I\) & Initial and final particle counts in the interval. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(D_I\) & Final count minus initial count. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(d\) & Shorter of the interval length and its complement length. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(p\) & Fraction of the cycle in the interval. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:counts]{p.~\pageref*{n:counts}} \\
+\(\PP,\EE\) & Probability and expectation under the indicated law. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:prob]{p.~\pageref*{n:prob}} \\
+\(\Var,\Cov\) & Variance and covariance. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:prob]{p.~\pageref*{n:prob}} \\
+\(C,c\) & Positive comparison constants, allowed to change at each use. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:prob]{p.~\pageref*{n:prob}} \\
+\(O(\cdot),O_\lambda(\cdot)\) & Bound by a constant times the indicated size. A subscript allows dependence on that parameter. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:prob]{p.~\pageref*{n:prob}} \\
+\(t\) & Nonnegative threshold for an absolute discrepancy. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[eq:tails]{p.~\pageref*{eq:tails}} \\
+\(\lvert\cdot\rvert\) & Absolute value or, for complex quantities, modulus. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[eq:tails]{p.~\pageref*{eq:tails}} \\
+\(e,\exp\) & Natural exponential base and function. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:prob]{p.~\pageref*{n:prob}} \\
+\(B_u(\infty)\) & Limit of the correction as both lengths grow. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[eq:bulk]{p.~\pageref*{eq:bulk}} \\
+\(\partial_u,\partial_u^2\) & First and second derivatives with respect to density. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[eq:main]{p.~\pageref*{eq:main}} \\
+\(f,f_i\) & A real site weight and its value at \(i\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:weights]{p.~\pageref*{n:weights}} \\
+\(\eta(f),\xi(f)\) & Weighted initial and final counts. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:weights]{p.~\pageref*{n:weights}} \\
+\(\nabla f_i\) & Forward difference from \(i\) to \(i+1\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:weights]{p.~\pageref*{n:weights}} \\
+\(\|\nabla f\|_2^2\) & Gradient energy, the sum of squared forward differences. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:weights]{p.~\pageref*{n:weights}} \\
+\(u_0\) & Upper density for the uniform small-density estimate. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[th:sign]{p.~\pageref*{th:sign}} \\
+\(\tau\) & Number of ordered pairs of distinct particles divided by \(L^2\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[th:sign]{p.~\pageref*{th:sign}} \\
+\(\log\) & Natural logarithm. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:bridge]{p.~\pageref*{n:bridge}} \\
+\(\max_I\) & Largest value over all intervals, including those crossing zero. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:bridge]{p.~\pageref*{n:bridge}} \\
+\(j,[0,j)\) & Mesh index and prefix of the first \(j\) sites. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:interpolate]{p.~\pageref*{n:interpolate}} \\
+\(\mathcal Y_L\) & Centered final prefix count divided by \(\sqrt N\), interpolated linearly. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:interpolate]{p.~\pageref*{n:interpolate}} \\
+\(\sqrt{\,\cdot\,}\) & Nonnegative square root. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:interpolate]{p.~\pageref*{n:interpolate}} \\
+Uniform norm & Largest absolute value on the full unit interval. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:interpolate]{p.~\pageref*{n:interpolate}} \\
+Brownian bridge & Standard Brownian motion on the unit interval with its endpoint times the time parameter subtracted. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:interpolate]{p.~\pageref*{n:interpolate}} \\
+\(p_0\) & Lower bound for the probability of two or more initial particles at one site. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:block]{p.~\pageref*{n:block}} \\
+\(c_0,a_L\) & Small constant and logarithmic block length for the maximum discrepancy. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:block]{p.~\pageref*{n:block}} \\
+\(o(\cdot)\) & Quantity whose ratio to the indicated scale tends to zero. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:block]{p.~\pageref*{n:block}} \\
+Uniform empirical process & Centered count of independent uniform points up to each time, divided by the square root of the sample size. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:empirical]{p.~\pageref*{n:empirical}} \\
+Odometer & Number of instructions consumed at a site. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:odometer]{p.~\pageref*{n:odometer}} \\
+Stack & Independent sequence of sleep and jump instructions at a site. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:stacks]{p.~\pageref*{n:stacks}} \\
+Legal toppling & Consuming the next instruction at an active site. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:stacks]{p.~\pageref*{n:stacks}} \\
+Acceptable toppling & A toppling allowed to start by waking a sleeper at its own site. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:stacks]{p.~\pageref*{n:stacks}} \\
+Boundary sinks & Removal on the first step out of the domain. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:stacks]{p.~\pageref*{n:stacks}} \\
+Least action & A legal sequence consumes at most as many instructions per site as an acceptable stabilization. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:abelian]{p.~\pageref*{n:abelian}} \\
+Abelian property & Legal stabilizations have the same result and sitewise counts. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:abelian]{p.~\pageref*{n:abelian}} \\
+Cut & Edge with no jump in either direction during stabilization. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:cut]{p.~\pageref*{n:cut}} \\
+\(\bar\rho\) & Upper bound on the input densities in the cut construction. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:parameters]{p.~\pageref*{n:parameters}} \\
+\(a,b\) & Intermediate densities above \(\bar\rho\) and below criticality. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:parameters]{p.~\pageref*{n:parameters}} \\
+\(w\) & Odd width of a centered interval, measured in sites. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[lem:source]{p.~\pageref*{lem:source}} \\
+Point source & An initial configuration concentrated at the central site. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[lem:source]{p.~\pageref*{lem:source}} \\
+\(\rho_*\) & Layer density of Hoffman, Johnson and Junge, equal to \(\rho_c\). & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:hjj]{p.~\pageref*{n:hjj}} \\
+\(M\) & Largest load considered at the central site, \(\lfloor aw\rfloor\). & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:hjj]{p.~\pageref*{n:hjj}} \\
+Source & One of the selected sites where the gathering stage ends. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:gaps]{p.~\pageref*{n:gaps}} \\
+\(g,g'\) & Lengths in edges of the two gaps at a source. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:gaps]{p.~\pageref*{n:gaps}} \\
+\(\epsilon\) & Small tolerance controlling the ratio of neighboring gaps. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:gaps]{p.~\pageref*{n:gaps}} \\
+\(b_{\mathrm{box}}\) & Radius of the centered box at a source. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:gaps]{p.~\pageref*{n:gaps}} \\
+Gathering & Moving each label in an open gap to one of its endpoints. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:gather]{p.~\pageref*{n:gather}} \\
+\(K_{\mathrm{src}}\) & Gathered count, including particles initially at the source. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:load]{p.~\pageref*{n:load}} \\
+\(x\) & Distance of a starting point from one end of a gap. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:load]{p.~\pageref*{n:load}} \\
+Source failure & Excess load or ejection from the isolated source box. & \hyperref[sec:gather]{\S\ref*{sec:gather}} & \hyperref[n:failure]{p.~\pageref*{n:failure}} \\
+\(m\) & Number of consecutive edges tested for a cut. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[eq:gap]{p.~\pageref*{eq:gap}} \\
+Candidate & Edge under consideration, translated to the edge from zero to one. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:candidate]{p.~\pageref*{n:candidate}} \\
+\(r_0\) & Even length of the central gap. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:candidate]{p.~\pageref*{n:candidate}} \\
+\(j,h_j\) & Scale index and gap length, starting with \(h_0=r_0\). & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:candidate]{p.~\pageref*{n:candidate}} \\
+\(\lceil\,\cdot\,\rceil\) & Integer rounded up. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:candidate]{p.~\pageref*{n:candidate}} \\
+\(U,h\) & Span constructed on the two sides including the central gap, and length of its last gap. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:close]{p.~\pageref*{n:close}} \\
+\(W,k_{\mathrm{end}}\) & Remaining length and number of closing gaps. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:close]{p.~\pageref*{n:close}} \\
+\(c_\epsilon\) & Lower bound constant allowed to depend on the ratio tolerance. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:close]{p.~\pageref*{n:close}} \\
+\(C_\epsilon\) & Upper bound constant allowed to depend on the ratio tolerance. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:radius]{p.~\pageref*{n:radius}} \\
+Empty central gap & No starting particle strictly between the two central sources. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:criterion]{p.~\pageref*{n:criterion}} \\
+\(\operatorname{dist}(0,x)\) & Shortest graph distance to the site \(x\). & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:radius]{p.~\pageref*{n:radius}} \\
+\(R\) & Radius containing both gaps that determine a source failure. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:radius]{p.~\pageref*{n:radius}} \\
+\(s\) & Radius at which the local trial is performed. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:passing]{p.~\pageref*{n:passing}} \\
+Passing & An empty central gap with no source failure of radius at most \(s\). & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:passing]{p.~\pageref*{n:passing}} \\
+\(p_*\) & Uniform positive lower bound on the Poisson passing probability. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:passing]{p.~\pageref*{n:passing}} \\
+\(k,S\) & Number of inspected sites and their total initial count. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:condition]{p.~\pageref*{n:condition}} \\
+\(W_{L,k}(S)\) & Weight that conditions the Poisson law on a prescribed global count. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[eq:ratio]{p.~\pageref*{eq:ratio}} \\
+\(\Poi(v),v\) & Poisson random variable and its mean. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:poi]{p.~\pageref*{n:poi}} \\
+\(n\) & Number of separated candidates on the tested arc. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:grid]{p.~\pageref*{n:grid}} \\
+\(c_s\) & Exponential rate allowed to depend on the trial radius. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:rate]{p.~\pageref*{n:rate}} \\
+\(\kappa\) & Lower bound on the sum of retained radii divided by arc length. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:packing]{p.~\pageref*{n:packing}} \\
+\(C_0\) & Single comparison factor for the whole specified family. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:joint]{p.~\pageref*{n:joint}} \\
+\(\prod_R\) & Product over retained balls, counting repeated radii separately. & \hyperref[sec:cuts]{\S\ref*{sec:cuts}} & \hyperref[n:joint]{p.~\pageref*{n:joint}} \\
+\(J_i\) & Forward minus backward jumps across the edge from \(i\) to \(i+1\). & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:current]{p.~\pageref*{n:current}} \\
+\(D_i\) & Final count minus initial count at one site. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[eq:div]{p.~\pageref*{eq:div}} \\
+\(a,b,[a,b]\) & First and last sites of a directed interval, both included. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:ends]{p.~\pageref*{n:ends}} \\
+\(r\) & Number of edges searched for a cut in the current bound. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:currenttail]{p.~\pageref*{n:currenttail}} \\
+\(r\) & Buffer width around a site or an edge in a killed stabilization. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:killed]{p.~\pageref*{n:killed}} \\
+\(\xi_i^{(r)}\) & Final occupation with killing outside the site window. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:killed]{p.~\pageref*{n:killed}} \\
+\(J_i^{(r)}\) & Signed current with killing outside the edge window. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:killed]{p.~\pageref*{n:killed}} \\
+Overload & Poisson cycle with more particles than sites. Its full final field is set to zero by convention. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:killed]{p.~\pageref*{n:killed}} \\
+\(p',V,\|V\|_{p'}\) & Moment order, random variable and its probability norm. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[lem:local]{p.~\pageref*{lem:local}} \\
+\(C_{p'}\) & Bound allowed to depend on the moment order. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[lem:local]{p.~\pageref*{lem:local}} \\
+\(m\) & Separation between the two half-lines, also the distance used to bound the influence of a local change. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:decouple]{p.~\pageref*{n:decouple}} \\
+Total variation & Supremum of absolute differences of probabilities of the same measurable event. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:decouple]{p.~\pageref*{n:decouple}} \\
+\(\eta_0/u\) & Density of the input law with one extra particle at zero relative to the original law. & \hyperref[sec:local]{\S\ref*{sec:local}} & \hyperref[n:bias]{p.~\pageref*{n:bias}} \\
+\(\EE_{L,N}\) & Expectation on the cycle with the indicated fixed total. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(\EE_u\) & Expectation on the line with Poisson mean \(u\). & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(z\) & Signed site separation. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(F(z)\) & Difference of final and initial products of counts at zero and at separation \(z\). & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(K_{L,N}(z)\) & Final covariance minus initial covariance on a fixed-total cycle. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(K_u(z)\) & Corresponding covariance difference on the Poisson line. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(\mathcal Z_L\) & Shortest integer representatives of cycle displacements. A tie is positive. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(A_{L,z}(u)\) & Mean product difference on a Poisson cycle with the overload convention. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:kernels]{p.~\pageref*{n:kernels}} \\
+\(v,K_v(z),A_{L,z}(v)\) & Complex density and analytic extensions of the line and cycle expectations. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[eq:analytic]{p.~\pageref*{eq:analytic}} \\
+\(H_r(z),H_0(z)\) & Approximation by local currents and local occupation, with zero initial approximation. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:increments]{p.~\pageref*{n:increments}} \\
+\(V_r(z)\) & Change of the approximation when the radius increases by one. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[eq:vr]{p.~\pageref*{eq:vr}} \\
+\(r_L\) & Largest localization radius used on the cycle. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:last]{p.~\pageref*{n:last}} \\
+\(\|\cdot\|_2\) & Root mean square for random variables, under the relevant input law. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[eq:l2]{p.~\pageref*{eq:l2}} \\
+Exchangeability & Invariance of the joint law of initial counts under permutations of the sites. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:translation]{p.~\pageref*{n:translation}} \\
+iid & Independent and identically distributed. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:translation]{p.~\pageref*{n:translation}} \\
+\(M_{k,S}(v;u)\) & Likelihood factor changing the Poisson parameter from \(u\) to \(v\) on the inspected sites. & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[n:analytic]{p.~\pageref*{n:analytic}} \\
+\(B_u(d)\) & Variance correction for the shorter length \(d\), a weighted sum of the line kernel. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[eq:boundary]{p.~\pageref*{eq:boundary}} \\
+\(\mathcal D_j(u,t)\) & Polynomial representing the order-\(j\) differential operator in the expansion. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:symbol]{p.~\pageref*{n:symbol}} \\
+\(y\) & Formal variable later set equal to the reciprocal cycle length. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[eq:symbol]{p.~\pageref*{eq:symbol}} \\
+\(t\) & Indeterminate standing for a density derivative, also used as an argument of a generating function. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[eq:symbol]{p.~\pageref*{eq:symbol}} \\
+\(\mathcal D_j(u,\partial_u)\) & Operator obtained by making the derivatives act only on the function to the right. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:symbol]{p.~\pageref*{n:symbol}} \\
+Poisson--Charlier & Expansion expressing the effect of fixing the total through derivatives of Poisson expectations. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:symbol]{p.~\pageref*{n:symbol}} \\
+\(h\) & Highest retained order in inverse cycle length. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[th:compare]{p.~\pageref*{th:compare}} \\
+\(O_h(\cdot),C_h\) & Error notation and constants allowed to depend on expansion order. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[eq:compare]{p.~\pageref*{eq:compare}} \\
+\(s\) & Value of the local initial count \(S\). & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+\(a\) & Index in the product of successive depletion factors. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+Empty product & Product of no factors, taken equal to one. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+\(\log(1-ky)\) & Complex logarithm with value zero at \(y=0\). & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+\(P_j(s)\) & Order-\(j\) likelihood coefficient with the density and window size suppressed. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+\(B,c_1\) & Size parameter \(1+k+s\) and small positive constant for the Taylor disk. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+\(C_j\) & Coefficient bound allowed to depend on the index. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:likelihood]{p.~\pageref*{n:likelihood}} \\
+\(U,G(u)\) & Local observable and its Poisson expectation. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:symbolproof]{p.~\pageref*{n:symbolproof}} \\
+\(g,g_i\) & A second real site weight and its value at \(i\). & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:form]{p.~\pageref*{n:form}} \\
+\(\xi(g),\eta(g)\) & Final and initial counts weighted by the second weight. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[eq:form]{p.~\pageref*{eq:form}} \\
+\(d_*\) & Fixed length from which the large-interval estimate applies. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:short]{p.~\pageref*{n:short}} \\
+\(m\) & Number of adjacent short intervals combined to reach that length. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:short]{p.~\pageref*{n:short}} \\
+\(L^2\) & Space of square-integrable random variables with the root mean square norm. & \hyperref[sec:condition]{\S\ref*{sec:condition}} & \hyperref[n:short]{p.~\pageref*{n:short}} \\
+\(k(y),k_0\) & Law of a single displacement at the first sleep attempt and its mass at zero on the cycle. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:resolvent]{p.~\pageref*{n:resolvent}} \\
+\(\widehat k(\theta)\) & Discrete Fourier transform, with a positive sign in the exponential and no length factor. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:single]{p.~\pageref*{eq:single}} \\
+\(\theta,j\) & Cycle frequency and its integer index starting at zero. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:single]{p.~\pageref*{eq:single}} \\
+\(\mathrm i,\pi,\cos\) & Imaginary unit, circle constant and cosine in radians. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:single]{p.~\pageref*{eq:single}} \\
+\(f*g\) & Convolution by summation on the cycle or on the integer line. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:convolution]{p.~\pageref*{n:convolution}} \\
+\(h(x)\) & Probability to reach zero before sleep from \(x\), including an initial hit. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:hit]{p.~\pageref*{n:hit}} \\
+\(T(x,y)\) & Probability of sleep at \(y\) without a hit of zero, starting at \(x\). & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:taboo]{p.~\pageref*{eq:taboo}} \\
+Directed separation & Second position minus first position, in the cyclic group. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:renew]{p.~\pageref*{n:renew}} \\
+Collision & Two active particles at the same site. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:renew]{p.~\pageref*{n:renew}} \\
+Effective sleep & A sleep instruction that leaves the particle asleep. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:renew]{p.~\pageref*{n:renew}} \\
+\(Q(x)\) & Separation law at first effective sleep following a collision. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:pairlaws]{p.~\pageref*{n:pairlaws}} \\
+\(P(y)\) & Final separation law following a collision. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:pairlaws]{p.~\pageref*{n:pairlaws}} \\
+\(QT\) & Product of the row vector \(Q\) and the matrix \(T\), before conditioning on success. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:pairlaws]{p.~\pageref*{n:pairlaws}} \\
+\(\gamma\) & Return mass of the convolution of two single-particle kernels. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:pairP]{p.~\pageref*{eq:pairP}} \\
+\(g(y)\) & Final separation probability multiplied by cycle length, for uniform independent starts. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:pairg]{p.~\pageref*{n:pairg}} \\
+\(\partial_\lambda\) & Derivative with respect to the sleep rate. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:pairg]{p.~\pageref*{eq:pairg}} \\
+\([v^j]\) & Operation extracting the coefficient of degree \(j\) in the Taylor series at zero. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:paircoef]{p.~\pageref*{n:paircoef}} \\
+\(k^{\Z}(z),b_\lambda\) & Single-walker kernel on the integer line and its mass at zero. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:linepair]{p.~\pageref*{n:linepair}} \\
+\(\alpha,\sigma\) & Decaying root of the recurrence and the positive square root of \(\lambda(\lambda+2)\). & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:linepair]{p.~\pageref*{n:linepair}} \\
+\(m\) & Integer index of an image under projection onto the cycle. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:linepair]{p.~\pageref*{n:linepair}} \\
+\(\alpha',b_\lambda'\) & Sleep-rate derivatives of the root and the mass at zero on the line. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:sleepderiv]{p.~\pageref*{n:sleepderiv}} \\
+\(k_2(z)\) & Coefficient of the squared density in the covariance difference on the line. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:linepair]{p.~\pageref*{eq:linepair}} \\
+\(C_d\) & Positive coefficient of the leading variance deficit for shorter length \(d\). & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[n:Cd]{p.~\pageref*{n:Cd}} \\
+\(C_\infty\) & Limit of the deficit coefficients as \(d\) grows. & \hyperref[sec:pair]{\S\ref*{sec:pair}} & \hyperref[eq:Cd]{p.~\pageref*{eq:Cd}} \\
+\((N)_j\) & Falling factorial, the product of \(j\) decreasing factors starting at \(N\). & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:exactcoeff]{p.~\pageref*{n:exactcoeff}} \\
+\(N!\) & Factorial of the fixed particle number. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[eq:fall]{p.~\pageref*{eq:fall}} \\
+\(R\) & Radius of a complex density disk about zero. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:uniform]{p.~\pageref*{n:uniform}} \\
+\(k_{2,L}(z)\) & Sum of all images of the line pair coefficient on the cycle. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:periodize]{p.~\pageref*{n:periodize}} \\
+\(\widehat{k_2}(\theta)\) & Fourier series of the line coefficient at a real frequency. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:multiplier]{p.~\pageref*{n:multiplier}} \\
+\(-\widehat{k_2}(\theta)\) & Multiplier of the leading variance deficit. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[eq:multiplier]{p.~\pageref*{eq:multiplier}} \\
+\(\widehat f(\theta)\) & Unnormalized discrete Fourier transform of the site weights. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:parseval]{p.~\pageref*{n:parseval}} \\
+\(\sum_\theta\) & Sum over the \(L\) distinct cycle frequencies. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:parseval]{p.~\pageref*{n:parseval}} \\
+\(\phi,\phi'\) & Continuously differentiable periodic profile and its spatial derivative. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[n:smooth]{p.~\pageref*{n:smooth}} \\
+\(\mathcal E(\rho)\) & Limit coefficient for the variance difference with smooth weights. & \hyperref[sec:sign]{\S\ref*{sec:sign}} & \hyperref[eq:smooth]{p.~\pageref*{eq:smooth}} \\
+State encoding & In enumeration, a positive integer counts active particles, zero means empty and minus one means asleep. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:exact]{p.~\pageref*{n:exact}} \\
+\(U_i\) & Number of jumps from site \(i\), excluding all sleep instructions. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:exactjump]{p.~\pageref*{n:exactjump}} \\
+\(h_i\) & Mean of the jump count at \(i\) weighted by the initial count at zero. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:exactjump]{p.~\pageref*{n:exactjump}} \\
+\(z,w\) & Starting site and length of the second interval in the covariance check. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:mixed]{p.~\pageref*{n:mixed}} \\
+\(\EE D_I^2\) & Discrepancy second moment, equal to its variance by conservation and translation invariance. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:four]{p.~\pageref*{n:four}} \\
+\(a_j\) & Exact variance deficit for a prefix of length \(j\), including both empty and full prefixes. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:pivots]{p.~\pageref*{n:pivots}} \\
+Pivot & Diagonal factor in rational elimination after removing the constant direction. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:pivots]{p.~\pageref*{n:pivots}} \\
+Replay & Second legal order using the same realization of the site stacks. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:paths]{p.~\pageref*{n:paths}} \\
+Path average & Average of an observable over all positions of the interval on one simulated cycle. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:paths]{p.~\pageref*{n:paths}} \\
+Standard error & Sample standard deviation across paths divided by the square root of their number. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:paths]{p.~\pageref*{n:paths}} \\
+Standardized difference & Difference between estimate and exact value divided by the reported standard error, when positive. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:comparedata]{p.~\pageref*{n:comparedata}} \\
+Paired change & Final variance minus initial variance estimated on the same paths. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:large]{p.~\pageref*{n:large}} \\
+\(D_{[0,j)}\) & Discrepancy on the prefix containing the first \(j\) sites. & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:prefix]{p.~\pageref*{n:prefix}} \\
+Scaled deficit & Initial variance minus final variance divided by the ordered pair factor \(\tau\). & \hyperref[sec:checks]{\S\ref*{sec:checks}} & \hyperref[n:diluteexp]{p.~\pageref*{n:diluteexp}} \\
+\end{longtable}
+\end{document}

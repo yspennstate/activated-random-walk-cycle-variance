@@ -1,0 +1,667 @@
+{
+  "labels": {
+    "eq:Cd": [
+      "27",
+      "15",
+      "equation.7.27"
+    ],
+    "eq:analytic": [
+      "11",
+      "10",
+      "equation.5.11"
+    ],
+    "eq:boundary": [
+      "17",
+      "12",
+      "equation.6.17"
+    ],
+    "eq:bulk": [
+      "3",
+      "2",
+      "equation.1.3"
+    ],
+    "eq:compare": [
+      "16",
+      "11",
+      "equation.6.16"
+    ],
+    "eq:div": [
+      "10",
+      "8",
+      "equation.4.10"
+    ],
+    "eq:fall": [
+      "28",
+      "16",
+      "equation.8.28"
+    ],
+    "eq:form": [
+      "20",
+      "13",
+      "equation.6.20"
+    ],
+    "eq:gap": [
+      "7",
+      "6",
+      "equation.3.7"
+    ],
+    "eq:l2": [
+      "14",
+      "10",
+      "equation.5.14"
+    ],
+    "eq:linepair": [
+      "26",
+      "15",
+      "equation.7.26"
+    ],
+    "eq:main": [
+      "2",
+      "2",
+      "equation.1.2"
+    ],
+    "eq:multiplier": [
+      "31",
+      "16",
+      "equation.8.31"
+    ],
+    "eq:pairP": [
+      "23",
+      "15",
+      "equation.7.23"
+    ],
+    "eq:pairg": [
+      "24",
+      "15",
+      "equation.7.24"
+    ],
+    "eq:ratio": [
+      "9",
+      "7",
+      "equation.3.9"
+    ],
+    "eq:single": [
+      "21",
+      "14",
+      "equation.7.21"
+    ],
+    "eq:smooth": [
+      "32",
+      "17",
+      "equation.8.32"
+    ],
+    "eq:symbol": [
+      "15",
+      "11",
+      "equation.6.15"
+    ],
+    "eq:taboo": [
+      "22",
+      "14",
+      "equation.7.22"
+    ],
+    "eq:tails": [
+      "1",
+      "2",
+      "equation.1.1"
+    ],
+    "eq:vr": [
+      "13",
+      "10",
+      "equation.5.13"
+    ],
+    "lem:local": [
+      "6",
+      "9",
+      "theorem.6"
+    ],
+    "lem:source": [
+      "4",
+      "4",
+      "theorem.4"
+    ],
+    "n:Cd": [
+      "7.3",
+      "15",
+      "section*.58"
+    ],
+    "n:abelian": [
+      "2",
+      "4",
+      "section*.14"
+    ],
+    "n:analytic": [
+      "5.2",
+      "11",
+      "section*.43"
+    ],
+    "n:bias": [
+      "4.2",
+      "9",
+      "section*.38"
+    ],
+    "n:block": [
+      "1",
+      "3",
+      "section*.9"
+    ],
+    "n:bridge": [
+      "3",
+      "3",
+      "section*.7"
+    ],
+    "n:candidate": [
+      "3.1",
+      "6",
+      "section*.22"
+    ],
+    "n:close": [
+      "3.1",
+      "6",
+      "section*.23"
+    ],
+    "n:comparedata": [
+      "9.2",
+      "18",
+      "section*.71"
+    ],
+    "n:condition": [
+      "3.2",
+      "7",
+      "section*.27"
+    ],
+    "n:convolution": [
+      "7.1",
+      "14",
+      "section*.50"
+    ],
+    "n:counts": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "n:criterion": [
+      "3.1",
+      "6",
+      "section*.24"
+    ],
+    "n:current": [
+      "4",
+      "8",
+      "section*.33"
+    ],
+    "n:currenttail": [
+      "4.1",
+      "8",
+      "section*.35"
+    ],
+    "n:cut": [
+      "2",
+      "4",
+      "section*.15"
+    ],
+    "n:decouple": [
+      "4.2",
+      "9",
+      "section*.37"
+    ],
+    "n:density": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "n:diluteexp": [
+      "9.3",
+      "19",
+      "section*.74"
+    ],
+    "n:empirical": [
+      "1",
+      "3",
+      "section*.10"
+    ],
+    "n:ends": [
+      "4",
+      "8",
+      "section*.34"
+    ],
+    "n:exact": [
+      "9.1",
+      "18",
+      "section*.65"
+    ],
+    "n:exactcoeff": [
+      "8.1",
+      "16",
+      "section*.59"
+    ],
+    "n:exactjump": [
+      "9.1",
+      "18",
+      "section*.66"
+    ],
+    "n:failure": [
+      "2.1",
+      "6",
+      "section*.21"
+    ],
+    "n:form": [
+      "6.2",
+      "13",
+      "section*.47"
+    ],
+    "n:four": [
+      "9.1",
+      "18",
+      "section*.68"
+    ],
+    "n:gaps": [
+      "2.1",
+      "5",
+      "section*.18"
+    ],
+    "n:gather": [
+      "2.1",
+      "5",
+      "section*.19"
+    ],
+    "n:grid": [
+      "3.2",
+      "7",
+      "section*.29"
+    ],
+    "n:hit": [
+      "7.1",
+      "14",
+      "section*.51"
+    ],
+    "n:hjj": [
+      "2",
+      "4",
+      "section*.17"
+    ],
+    "n:increments": [
+      "5.1",
+      "10",
+      "section*.40"
+    ],
+    "n:interpolate": [
+      "3",
+      "3",
+      "section*.8"
+    ],
+    "n:joint": [
+      "3.2",
+      "8",
+      "section*.32"
+    ],
+    "n:kernels": [
+      "5",
+      "10",
+      "section*.39"
+    ],
+    "n:killed": [
+      "4.2",
+      "9",
+      "section*.36"
+    ],
+    "n:large": [
+      "9.2",
+      "19",
+      "section*.72"
+    ],
+    "n:last": [
+      "5.1",
+      "10",
+      "section*.41"
+    ],
+    "n:likelihood": [
+      "6.1",
+      "12",
+      "section*.45"
+    ],
+    "n:linepair": [
+      "7.3",
+      "15",
+      "section*.56"
+    ],
+    "n:load": [
+      "2.1",
+      "5",
+      "section*.20"
+    ],
+    "n:mixed": [
+      "9.1",
+      "18",
+      "section*.67"
+    ],
+    "n:model": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "n:multiplier": [
+      "8.2",
+      "16",
+      "section*.62"
+    ],
+    "n:odometer": [
+      "1",
+      "4",
+      "section*.12"
+    ],
+    "n:packing": [
+      "3.2",
+      "8",
+      "section*.31"
+    ],
+    "n:paircoef": [
+      "7.2",
+      "15",
+      "section*.55"
+    ],
+    "n:pairg": [
+      "7.2",
+      "15",
+      "section*.54"
+    ],
+    "n:pairlaws": [
+      "7.2",
+      "14",
+      "section*.53"
+    ],
+    "n:parameters": [
+      "2",
+      "4",
+      "section*.16"
+    ],
+    "n:parseval": [
+      "8.2",
+      "16",
+      "section*.63"
+    ],
+    "n:passing": [
+      "3.2",
+      "7",
+      "section*.26"
+    ],
+    "n:paths": [
+      "9.2",
+      "18",
+      "section*.70"
+    ],
+    "n:periodize": [
+      "8.1",
+      "16",
+      "section*.61"
+    ],
+    "n:pivots": [
+      "9.1",
+      "18",
+      "section*.69"
+    ],
+    "n:poi": [
+      "3.2",
+      "7",
+      "section*.28"
+    ],
+    "n:prefix": [
+      "9.2",
+      "19",
+      "section*.73"
+    ],
+    "n:prob": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "n:radius": [
+      "3.1",
+      "7",
+      "section*.25"
+    ],
+    "n:rate": [
+      "3.2",
+      "7",
+      "section*.30"
+    ],
+    "n:renew": [
+      "7.2",
+      "14",
+      "section*.52"
+    ],
+    "n:resolvent": [
+      "7.1",
+      "14",
+      "section*.49"
+    ],
+    "n:short": [
+      "6.2",
+      "13",
+      "section*.48"
+    ],
+    "n:sleepderiv": [
+      "7.3",
+      "15",
+      "section*.57"
+    ],
+    "n:smooth": [
+      "8.3",
+      "17",
+      "section*.64"
+    ],
+    "n:stacks": [
+      "2",
+      "4",
+      "section*.13"
+    ],
+    "n:symbol": [
+      "6",
+      "11",
+      "section*.44"
+    ],
+    "n:symbolproof": [
+      "6.1",
+      "12",
+      "section*.46"
+    ],
+    "n:translation": [
+      "5.1",
+      "10",
+      "section*.42"
+    ],
+    "n:uniform": [
+      "8.1",
+      "16",
+      "section*.60"
+    ],
+    "n:weights": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "sec:checks": [
+      "9",
+      "17",
+      "section.9"
+    ],
+    "sec:condition": [
+      "6",
+      "11",
+      "section.6"
+    ],
+    "sec:cuts": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "sec:gather": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:kernel": [
+      "5",
+      "10",
+      "section.5"
+    ],
+    "sec:local": [
+      "4",
+      "8",
+      "section.4"
+    ],
+    "sec:main": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:pair": [
+      "7",
+      "14",
+      "section.7"
+    ],
+    "sec:sign": [
+      "8",
+      "16",
+      "section.8"
+    ],
+    "th:compare": [
+      "8",
+      "11",
+      "theorem.8"
+    ],
+    "th:sign": [
+      "2",
+      "3",
+      "theorem.2"
+    ]
+  },
+  "pdf": "9a82c767da3b93d6ffd474bd52b4a8f2f7434a662d9f46d64a0f10eec6627169",
+  "review": {
+    "items": {
+      "70:B^2": {
+        "reason": "This is the square of the bound B equal to one plus the window size and the local count in the Taylor estimate. It is distinct from the interval correction B_u.",
+        "row": 132
+      },
+      "70:C_8": {
+        "reason": "The Section 9 comparison uses the two-particle prediction with shorter interval length d equal to eight. This is a value of the family C_d.",
+        "row": 162
+      },
+      "70:J_0^{(r)}": {
+        "reason": "This localized signed current is evaluated at the edge from zero to one. Its difference with the previous edge current gives the local change at zero.",
+        "row": 96
+      },
+      "70:J_{-1}^{(r)}": {
+        "reason": "This localized signed current is the specialization of the edge-indexed family at the edge from minus one to zero.",
+        "row": 96
+      },
+      "70:L^{-h-1}": {
+        "reason": "The first omitted power in the fixed-order expansion is the reciprocal of L to the power h plus one. The error convention is row 126.",
+        "row": 125
+      },
+      "70:L^{-j}": {
+        "reason": "The expansion in inverse length has the reciprocal of the j-th power of L. Its index runs from zero through the order h of row 125.",
+        "row": 3
+      },
+      "70:Y_{[0,j)}": {
+        "reason": "This is the final count for an interval, specialized to a prefix defined in row 36. The prefix also includes the empty and full cases.",
+        "row": 15
+      },
+      "70:\\alpha^2": {
+        "reason": "In the expressions for sigma and the limiting coefficient this is the square of the same geometric ratio alpha.",
+        "row": 158
+      },
+      "70:\\alpha^{|z|}": {
+        "reason": "The power of the geometric ratio has exponent equal to the absolute value of the signed separation from row 105.",
+        "row": 158
+      },
+      "70:\\rho^2": {
+        "reason": "In the abstract and smooth-profile coefficient this is the square of the density rho, which is distinct from the finite-system density in row 9.",
+        "row": 7
+      },
+      "70:\\xi_z": {
+        "reason": "This is the final occupation at the site indexed by the signed separation z of row 105.",
+        "row": 13
+      },
+      "70:\\xi_z^{(r)}": {
+        "reason": "The restricted occupation family is evaluated at site z. Row 105 defines the separation from the origin.",
+        "row": 95
+      },
+      "70:e^{-cL}": {
+        "reason": "The exponential finite-cycle error uses the full length L from row 3, with rate from row 21.",
+        "row": 25
+      },
+      "70:e^{-cR}": {
+        "reason": "The trial failure bound is exponential in the trial radius R defined in row 78, with comparison constants in row 21.",
+        "row": 25
+      },
+      "70:e^{-cm}": {
+        "reason": "In the gap estimate this exponential has the comparison rate from row 21 multiplied by the number of edges in row 67 with a minus sign.",
+        "row": 25
+      },
+      "70:e^{-cr}": {
+        "reason": "The error in the local approximation decays exponentially in its window radius from row 94, with rate from row 21.",
+        "row": 25
+      },
+      "70:e^{-ct}": {
+        "reason": "The exponential in the discrepancy and current tails uses the positive rate of row 21 and the tail threshold from row 23.",
+        "row": 25
+      },
+      "70:e^{-cw}": {
+        "reason": "The source failure bound uses exponential decay at a comparison rate in the source width of row 55.",
+        "row": 25
+      },
+      "70:e^{-c|z|}": {
+        "reason": "The covariance bound is an exponential of minus the rate of row 21 times the absolute separation of rows 24 and 105.",
+        "row": 25
+      },
+      "70:f_{i+z}": {
+        "reason": "These real weights are evaluated at the translate of i by the signed separation z in row 105. The cyclic convention is row 12.",
+        "row": 28
+      },
+      "70:h_0": {
+        "reason": "There are two meanings. The scale sequence starts at r_0 in row 70. The computation in Section 9 uses the weighted mean jump count from row 176 at site zero. Each family has its own section and definition links.",
+        "row": 70
+      },
+      "70:target-row-113@eq:vr": {
+        "reason": "The label is on the right of the second line of the aligned display at line 816. Its left side explicitly defines V_r(z) as the difference of consecutive approximations.",
+        "row": 113
+      },
+      "70:target-row-126@eq:compare": {
+        "reason": "The first sentence after the displayed expansion at lines 929-933 explicitly defines C_h as an allowed constant in the error bound at order h.",
+        "row": 126
+      },
+      "70:target-row-143@eq:single": {
+        "reason": "The first exponential of the displayed Fourier transform at line 1104 writes the imaginary unit as a roman i. The same display uses pi and cosine. Its sign convention and square are specified at line 1108.",
+        "row": 143
+      },
+      "70:target-row-67@eq:gap": {
+        "reason": "Equation at lines 465-467 places m inside its text argument. It is the number of consecutive edges in the no-cut event. The next sentence specifies its range on a cycle.",
+        "row": 67
+      },
+      "70:target-row-86@n:rate": {
+        "reason": "The rate label is in the paragraph selecting independent trials at scale s. Three lines later the Chernoff failure probability is bounded by C times the exponential with exponent minus c_s m.",
+        "row": 86
+      },
+      "70:u^2": {
+        "reason": "The quadratic pair contribution and the second differential operator both involve the square of the density u.",
+        "row": 9
+      },
+      "70:u^3": {
+        "reason": "This is the cube of the density u in the error after the pair contribution, with comparison convention in row 22.",
+        "row": 9
+      },
+      "70:v^2": {
+        "reason": "The coefficient selector has degree two in the density variable v defined in row 111. Both the finite-cycle and line kernels use this selector.",
+        "row": 156
+      },
+      "70:z^2": {
+        "reason": "The smooth-profile energy in row 173 uses the square of the signed site separation as a weight in the kernel sum.",
+        "row": 105
+      }
+    },
+    "source": "3deee979755d9f236576a75953762f69d21568380ed0d972b8fe7358cb27244f"
+  },
+  "source": "3deee979755d9f236576a75953762f69d21568380ed0d972b8fe7358cb27244f",
+  "version": "1.0"
+}
