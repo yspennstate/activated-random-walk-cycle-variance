@@ -1,6 +1,8 @@
 # Subcritical number variance for activated random walk on a cycle
 
-**Yitzchak Shmalo** · [Paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Computational checks](#computational-checks)
+Does the motion before particles fall asleep leave a detectable trace in the fluctuations of their final positions?
+
+[Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Computational checks](#computational-checks) · [Zenodo record](https://doi.org/10.5281/zenodo.25402555)
 
 ## Abstract
 
@@ -74,3 +76,7 @@ tectonic --only-cached --untrusted --keep-intermediates --keep-logs --reruns 3 m
 ```
 
 All figures are drawn in the source. This command does not run the simulation. A new build can change the pagination and file digest. The [notation link record](main.notation.json) describes the PDF included here.
+
+## Further reading
+
+[Math Brain research atlas](https://yspennstate.github.io/math-brain/) · [Personal website](https://yspennstate.github.io/)
